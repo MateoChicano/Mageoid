@@ -28,6 +28,9 @@ Les actions sont configurables dans `Projet > Paramètres du projet > Input Map`
 - `Mageoid/Interface/` : HUD et menus
 - `Mageoid/Items/` : objets et améliorations
 - `Pitch.txt` : notes d’intention / direction du projet
+- `docs/MAP_LAYOUT.md` : design de la map Metroidvania (zones colorées, noms, capacités et progression)
+- `docs/map_layout.svg` / `docs/map_layout.png` : carte schématique et son aperçu
+- `tools/generate_map_layout.py` : régénère la carte après modification des données
 
 ## Exports
 

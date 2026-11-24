@@ -1,0 +1,610 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2170" height="1622" viewBox="0 0 2170 1622" font-family="DejaVu Sans, sans-serif">
+<rect width="100%" height="100%" fill="#0D1119"/>
+<text x="60" y="62" fill="#F2F6FF" font-size="34" font-weight="bold">MAGEOID — LAYOUT DE MAP</text>
+<text x="60" y="92" fill="#8C9BB4" font-size="16">8 zones · 5 sorts de tir · 14 capacités · 4 bosses + boss final · chaque capacité est une clé</text>
+<line x1="300" y1="132" x2="300" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="390" y1="132" x2="390" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="480" y1="132" x2="480" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="570" y1="132" x2="570" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="660" y1="132" x2="660" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="750" y1="132" x2="750" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="840" y1="132" x2="840" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="930" y1="132" x2="930" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="1020" y1="132" x2="1020" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="1110" y1="132" x2="1110" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="1200" y1="132" x2="1200" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="1290" y1="132" x2="1290" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="1380" y1="132" x2="1380" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="1470" y1="132" x2="1470" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="1560" y1="132" x2="1560" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="1650" y1="132" x2="1650" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="1740" y1="132" x2="1740" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="1830" y1="132" x2="1830" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="1920" y1="132" x2="1920" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="2010" y1="132" x2="2010" y2="1132" stroke="#1B2330" stroke-width="1"/>
+<line x1="300" y1="132" x2="2100" y2="132" stroke="#1B2330" stroke-width="1"/>
+<line x1="300" y1="196" x2="2100" y2="196" stroke="#1B2330" stroke-width="1"/>
+<line x1="300" y1="260" x2="2100" y2="260" stroke="#1B2330" stroke-width="1"/>
+<line x1="300" y1="324" x2="2100" y2="324" stroke="#1B2330" stroke-width="1"/>
+<line x1="300" y1="388" x2="2100" y2="388" stroke="#1B2330" stroke-width="1"/>
+<line x1="300" y1="452" x2="2100" y2="452" stroke="#1B2330" stroke-width="1"/>
+<line x1="300" y1="516" x2="2100" y2="516" stroke="#1B2330" stroke-width="1"/>
+<line x1="300" y1="580" x2="2100" y2="580" stroke="#1B2330" stroke-width="1"/>
+<line x1="300" y1="644" x2="2100" y2="644" stroke="#1B2330" stroke-width="1"/>
+<line x1="300" y1="708" x2="2100" y2="708" stroke="#1B2330" stroke-width="1"/>
+<line x1="300" y1="772" x2="2100" y2="772" stroke="#1B2330" stroke-width="1"/>
+<line x1="300" y1="836" x2="2100" y2="836" stroke="#1B2330" stroke-width="1"/>
+<line x1="300" y1="900" x2="2100" y2="900" stroke="#1B2330" stroke-width="1"/>
+<line x1="300" y1="964" x2="2100" y2="964" stroke="#1B2330" stroke-width="1"/>
+<line x1="300" y1="1028" x2="2100" y2="1028" stroke="#1B2330" stroke-width="1"/>
+<g id="zones">
+<rect x="552.0" y="867.0" width="756.0" height="242.0" rx="26" fill="#63D6FF" fill-opacity="0.075" stroke="#63D6FF" stroke-opacity="0.75" stroke-width="2.5"/>
+<text x="568.0" y="891.0" fill="#63D6FF" font-size="15" font-weight="bold">CRISTALLERIE D&#x27;AURORE</text>
+<text x="1294.0" y="891.0" fill="#63D6FF" font-size="11" text-anchor="end" opacity="0.8">DÉPART</text>
+<rect x="282.0" y="611.0" width="396.0" height="370.0" rx="26" fill="#76D96C" fill-opacity="0.075" stroke="#76D96C" stroke-opacity="0.75" stroke-width="2.5"/>
+<text x="298.0" y="635.0" fill="#76D96C" font-size="15" font-weight="bold">MARAIS DE MOUSSE</text>
+<text x="664.0" y="635.0" fill="#76D96C" font-size="11" text-anchor="end" opacity="0.8">JUNGLE</text>
+<rect x="1092.0" y="611.0" width="486.0" height="434.0" rx="26" fill="#F2673C" fill-opacity="0.075" stroke="#F2673C" stroke-opacity="0.75" stroke-width="2.5"/>
+<text x="1108.0" y="635.0" fill="#F2673C" font-size="15" font-weight="bold">FOURNAISE DE ROUILLE</text>
+<text x="1564.0" y="635.0" fill="#F2673C" font-size="11" text-anchor="end" opacity="0.8">CHAUD</text>
+<rect x="1452.0" y="675.0" width="486.0" height="370.0" rx="26" fill="#4E7BE8" fill-opacity="0.075" stroke="#4E7BE8" stroke-opacity="0.75" stroke-width="2.5"/>
+<text x="1468.0" y="699.0" fill="#4E7BE8" font-size="15" font-weight="bold">ABYSSES DE GIVRE</text>
+<text x="1924.0" y="699.0" fill="#4E7BE8" font-size="11" text-anchor="end" opacity="0.8">EAU / GLACE</text>
+<rect x="552.0" y="355.0" width="576.0" height="370.0" rx="26" fill="#B06BE0" fill-opacity="0.075" stroke="#B06BE0" stroke-opacity="0.75" stroke-width="2.5"/>
+<text x="568.0" y="379.0" fill="#B06BE0" font-size="15" font-weight="bold">CATHÉDRALE D&#x27;AMÉTHYSTE</text>
+<text x="1114.0" y="379.0" fill="#B06BE0" font-size="11" text-anchor="end" opacity="0.8">HAUTEUR</text>
+<rect x="1722.0" y="291.0" width="396.0" height="434.0" rx="26" fill="#9AA9BA" fill-opacity="0.075" stroke="#9AA9BA" stroke-opacity="0.75" stroke-width="2.5"/>
+<text x="1738.0" y="315.0" fill="#9AA9BA" font-size="15" font-weight="bold">NÉCROPOLE MÉCANIQUE</text>
+<text x="2104.0" y="315.0" fill="#9AA9BA" font-size="11" text-anchor="end" opacity="0.8">RUINES</text>
+<rect x="1002.0" y="227.0" width="756.0" height="242.0" rx="26" fill="#F2C24A" fill-opacity="0.075" stroke="#F2C24A" stroke-opacity="0.75" stroke-width="2.5"/>
+<text x="1018.0" y="251.0" fill="#F2C24A" font-size="15" font-weight="bold">NOYAU SOLAIRE</text>
+<text x="1744.0" y="251.0" fill="#F2C24A" font-size="11" text-anchor="end" opacity="0.8">FIN</text>
+<rect x="1182.0" y="99.0" width="216.0" height="178.0" rx="26" fill="#C9A8FF" fill-opacity="0.075" stroke="#C9A8FF" stroke-opacity="0.75" stroke-width="2.5"/>
+<text x="1198.0" y="123.0" fill="#C9A8FF" font-size="15" font-weight="bold">NEXUS D&#x27;OUTRE-MONDE</text>
+<text x="1384.0" y="123.0" fill="#C9A8FF" font-size="11" text-anchor="end" opacity="0.8">SECRET</text>
+</g>
+<g id="links">
+<line x1="795.0" y1="1060.0" x2="705.0" y2="1060.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="795.0" y1="1060.0" x2="795.0" y2="996.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="705.0" y1="1060.0" x2="705.0" y2="996.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="795.0" y1="996.0" x2="705.0" y2="996.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="795.0" y1="996.0" x2="795.0" y2="932.0" stroke="#7FE3FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="780.0" y="954.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#7FE3FF" stroke-width="1.4"/>
+<text x="795.0" y="968.0" fill="#7FE3FF" font-size="10" font-weight="bold" text-anchor="middle">CB</text>
+<line x1="705.0" y1="996.0" x2="615.0" y2="996.0" stroke="#FFD166" stroke-width="2.6" opacity="0.9"/>
+<rect x="645.0" y="986.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#FFD166" stroke-width="1.4"/>
+<text x="660.0" y="1000.0" fill="#FFD166" font-size="10" font-weight="bold" text-anchor="middle">MB</text>
+<line x1="615.0" y1="996.0" x2="615.0" y2="932.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="615.0" y1="996.0" x2="795.0" y2="932.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="795.0" y1="932.0" x2="885.0" y2="932.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="885.0" y1="932.0" x2="885.0" y2="996.0" stroke="#7FE3FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="861.5" y="954.0" width="47.0" height="20" rx="10" fill="#0D1119" stroke="#7FE3FF" stroke-width="1.4"/>
+<text x="885.0" y="968.0" fill="#7FE3FF" font-size="10" font-weight="bold" text-anchor="middle">CB+MS</text>
+<line x1="885.0" y1="996.0" x2="975.0" y2="996.0" stroke="#FF9AAE" stroke-width="2.6" opacity="0.9"/>
+<rect x="910.0" y="986.0" width="40.0" height="20" rx="10" fill="#0D1119" stroke="#FF9AAE" stroke-width="1.4"/>
+<text x="930.0" y="1000.0" fill="#FF9AAE" font-size="10" font-weight="bold" text-anchor="middle">BOSS</text>
+<line x1="975.0" y1="996.0" x2="1065.0" y2="996.0" stroke="#FF8F6B" stroke-width="2.6" opacity="0.9"/>
+<rect x="1005.0" y="986.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#FF8F6B" stroke-width="1.4"/>
+<text x="1020.0" y="1000.0" fill="#FF8F6B" font-size="10" font-weight="bold" text-anchor="middle">MS</text>
+<line x1="1065.0" y1="996.0" x2="1155.0" y2="996.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="615.0" y1="932.0" x2="525.0" y2="932.0" stroke="#FFD166" stroke-width="2.6" opacity="0.9"/>
+<rect x="555.0" y="922.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#FFD166" stroke-width="1.4"/>
+<text x="570.0" y="936.0" fill="#FFD166" font-size="10" font-weight="bold" text-anchor="middle">MB</text>
+<line x1="1245.0" y1="996.0" x2="1155.0" y2="996.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1245.0" y1="996.0" x2="1335.0" y2="996.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="525.0" y1="932.0" x2="435.0" y2="932.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="435.0" y1="932.0" x2="435.0" y2="868.0" stroke="#FFB45C" stroke-width="2.6" opacity="0.9"/>
+<rect x="420.0" y="890.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#FFB45C" stroke-width="1.4"/>
+<text x="435.0" y="904.0" fill="#FFB45C" font-size="10" font-weight="bold" text-anchor="middle">BM</text>
+<line x1="435.0" y1="868.0" x2="345.0" y2="868.0" stroke="#FFB45C" stroke-width="2.6" opacity="0.9"/>
+<rect x="375.0" y="858.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#FFB45C" stroke-width="1.4"/>
+<text x="390.0" y="872.0" fill="#FFB45C" font-size="10" font-weight="bold" text-anchor="middle">BM</text>
+<line x1="345.0" y1="868.0" x2="345.0" y2="804.0" stroke="#FFB45C" stroke-width="2.6" opacity="0.9"/>
+<rect x="321.5" y="826.0" width="47.0" height="20" rx="10" fill="#0D1119" stroke="#FFB45C" stroke-width="1.4"/>
+<text x="345.0" y="840.0" fill="#FFB45C" font-size="10" font-weight="bold" text-anchor="middle">BM+MS</text>
+<line x1="345.0" y1="804.0" x2="345.0" y2="740.0" stroke="#FF9AAE" stroke-width="2.6" opacity="0.9"/>
+<rect x="325.0" y="762.0" width="40.0" height="20" rx="10" fill="#0D1119" stroke="#FF9AAE" stroke-width="1.4"/>
+<text x="345.0" y="776.0" fill="#FF9AAE" font-size="10" font-weight="bold" text-anchor="middle">BOSS</text>
+<line x1="345.0" y1="740.0" x2="435.0" y2="740.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="435.0" y1="868.0" x2="435.0" y2="804.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="435.0" y1="804.0" x2="435.0" y2="740.0" stroke="#A6F28C" stroke-width="2.6" opacity="0.9"/>
+<rect x="420.0" y="762.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#A6F28C" stroke-width="1.4"/>
+<text x="435.0" y="776.0" fill="#A6F28C" font-size="10" font-weight="bold" text-anchor="middle">HJ</text>
+<line x1="435.0" y1="740.0" x2="525.0" y2="740.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="525.0" y1="740.0" x2="525.0" y2="676.0" stroke="#A8F07A" stroke-width="2.6" opacity="0.9"/>
+<rect x="510.0" y="698.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#A8F07A" stroke-width="1.4"/>
+<text x="525.0" y="712.0" fill="#A8F07A" font-size="10" font-weight="bold" text-anchor="middle">SP</text>
+<line x1="435.0" y1="868.0" x2="525.0" y2="868.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="525.0" y1="868.0" x2="615.0" y2="868.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="615.0" y1="868.0" x2="615.0" y2="804.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="615.0" y1="804.0" x2="525.0" y2="804.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="525.0" y1="804.0" x2="435.0" y2="804.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="525.0" y1="804.0" x2="525.0" y2="740.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="525.0" y1="676.0" x2="615.0" y2="676.0" stroke="#A6F28C" stroke-width="2.6" opacity="0.9"/>
+<rect x="555.0" y="666.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#A6F28C" stroke-width="1.4"/>
+<text x="570.0" y="680.0" fill="#A6F28C" font-size="10" font-weight="bold" text-anchor="middle">HJ</text>
+<line x1="1155.0" y1="996.0" x2="1155.0" y2="932.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1155.0" y1="932.0" x2="1155.0" y2="868.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1155.0" y1="868.0" x2="1245.0" y2="868.0" stroke="#FF8A5C" stroke-width="2.6" opacity="0.9"/>
+<rect x="1185.0" y="858.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#FF8A5C" stroke-width="1.4"/>
+<text x="1200.0" y="872.0" fill="#FF8A5C" font-size="10" font-weight="bold" text-anchor="middle">VS</text>
+<line x1="1245.0" y1="868.0" x2="1335.0" y2="868.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1335.0" y1="868.0" x2="1425.0" y2="868.0" stroke="#FFE07A" stroke-width="2.6" opacity="0.9"/>
+<rect x="1365.0" y="858.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#FFE07A" stroke-width="1.4"/>
+<text x="1380.0" y="872.0" fill="#FFE07A" font-size="10" font-weight="bold" text-anchor="middle">BO</text>
+<line x1="1425.0" y1="868.0" x2="1425.0" y2="804.0" stroke="#FFE07A" stroke-width="2.6" opacity="0.9"/>
+<rect x="1410.0" y="826.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#FFE07A" stroke-width="1.4"/>
+<text x="1425.0" y="840.0" fill="#FFE07A" font-size="10" font-weight="bold" text-anchor="middle">BO</text>
+<line x1="1425.0" y1="804.0" x2="1335.0" y2="804.0" stroke="#FFC65C" stroke-width="2.6" opacity="0.9"/>
+<rect x="1365.0" y="794.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#FFC65C" stroke-width="1.4"/>
+<text x="1380.0" y="808.0" fill="#FFC65C" font-size="10" font-weight="bold" text-anchor="middle">SA</text>
+<line x1="1335.0" y1="804.0" x2="1245.0" y2="804.0" stroke="#FF7A7A" stroke-width="2.6" opacity="0.9"/>
+<rect x="1275.0" y="794.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#FF7A7A" stroke-width="1.4"/>
+<text x="1290.0" y="808.0" fill="#FF7A7A" font-size="10" font-weight="bold" text-anchor="middle">PB</text>
+<line x1="1245.0" y1="804.0" x2="1155.0" y2="804.0" stroke="#FF9AAE" stroke-width="2.6" opacity="0.9"/>
+<rect x="1180.0" y="794.0" width="40.0" height="20" rx="10" fill="#0D1119" stroke="#FF9AAE" stroke-width="1.4"/>
+<text x="1200.0" y="808.0" fill="#FF9AAE" font-size="10" font-weight="bold" text-anchor="middle">BOSS</text>
+<line x1="1155.0" y1="804.0" x2="1155.0" y2="740.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1155.0" y1="740.0" x2="1245.0" y2="740.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1245.0" y1="740.0" x2="1245.0" y2="676.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1245.0" y1="740.0" x2="1155.0" y2="676.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1155.0" y1="676.0" x2="1065.0" y2="676.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1425.0" y1="868.0" x2="1515.0" y2="868.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1515.0" y1="868.0" x2="1515.0" y2="932.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1515.0" y1="932.0" x2="1605.0" y2="932.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1335.0" y1="996.0" x2="1425.0" y2="996.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1425.0" y1="996.0" x2="1515.0" y2="996.0" stroke="#6FA8FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="1455.0" y="986.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#6FA8FF" stroke-width="1.4"/>
+<text x="1470.0" y="1000.0" fill="#6FA8FF" font-size="10" font-weight="bold" text-anchor="middle">GS</text>
+<line x1="1605.0" y1="932.0" x2="1695.0" y2="932.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1695.0" y1="932.0" x2="1695.0" y2="996.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1695.0" y1="932.0" x2="1695.0" y2="868.0" stroke="#6FA8FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="1680.0" y="890.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#6FA8FF" stroke-width="1.4"/>
+<text x="1695.0" y="904.0" fill="#6FA8FF" font-size="10" font-weight="bold" text-anchor="middle">GS</text>
+<line x1="1695.0" y1="868.0" x2="1785.0" y2="868.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1785.0" y1="868.0" x2="1785.0" y2="804.0" stroke="#9FE8FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="1770.0" y="826.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#9FE8FF" stroke-width="1.4"/>
+<text x="1785.0" y="840.0" fill="#9FE8FF" font-size="10" font-weight="bold" text-anchor="middle">IC</text>
+<line x1="1785.0" y1="804.0" x2="1875.0" y2="804.0" stroke="#FF9B7A" stroke-width="2.6" opacity="0.9"/>
+<rect x="1815.0" y="794.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#FF9B7A" stroke-width="1.4"/>
+<text x="1830.0" y="808.0" fill="#FF9B7A" font-size="10" font-weight="bold" text-anchor="middle">PL</text>
+<line x1="1875.0" y1="804.0" x2="1875.0" y2="868.0" stroke="#FF9B7A" stroke-width="2.6" opacity="0.9"/>
+<rect x="1860.0" y="826.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#FF9B7A" stroke-width="1.4"/>
+<text x="1875.0" y="840.0" fill="#FF9B7A" font-size="10" font-weight="bold" text-anchor="middle">PL</text>
+<line x1="1695.0" y1="868.0" x2="1695.0" y2="804.0" stroke="#D9A0FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="1671.5" y="826.0" width="47.0" height="20" rx="10" fill="#0D1119" stroke="#D9A0FF" stroke-width="1.4"/>
+<text x="1695.0" y="840.0" fill="#D9A0FF" font-size="10" font-weight="bold" text-anchor="middle">WV+GS</text>
+<line x1="1695.0" y1="804.0" x2="1605.0" y2="804.0" stroke="#FF9AAE" stroke-width="2.6" opacity="0.9"/>
+<rect x="1630.0" y="794.0" width="40.0" height="20" rx="10" fill="#0D1119" stroke="#FF9AAE" stroke-width="1.4"/>
+<text x="1650.0" y="808.0" fill="#FF9AAE" font-size="10" font-weight="bold" text-anchor="middle">BOSS</text>
+<line x1="1605.0" y1="804.0" x2="1605.0" y2="740.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1605.0" y1="740.0" x2="1695.0" y2="740.0" stroke="#D8B4FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="1635.0" y="730.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#D8B4FF" stroke-width="1.4"/>
+<text x="1650.0" y="744.0" fill="#D8B4FF" font-size="10" font-weight="bold" text-anchor="middle">GR</text>
+<line x1="1695.0" y1="740.0" x2="1785.0" y2="740.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1785.0" y1="740.0" x2="1785.0" y2="676.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1515.0" y1="996.0" x2="1605.0" y2="932.0" stroke="#6FA8FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="1545.0" y="954.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#6FA8FF" stroke-width="1.4"/>
+<text x="1560.0" y="968.0" fill="#6FA8FF" font-size="10" font-weight="bold" text-anchor="middle">GS</text>
+<line x1="615.0" y1="676.0" x2="615.0" y2="612.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="615.0" y1="612.0" x2="705.0" y2="612.0" stroke="#D9A0FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="645.0" y="602.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#D9A0FF" stroke-width="1.4"/>
+<text x="660.0" y="616.0" fill="#D9A0FF" font-size="10" font-weight="bold" text-anchor="middle">WV</text>
+<line x1="705.0" y1="612.0" x2="705.0" y2="548.0" stroke="#D9A0FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="690.0" y="570.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#D9A0FF" stroke-width="1.4"/>
+<text x="705.0" y="584.0" fill="#D9A0FF" font-size="10" font-weight="bold" text-anchor="middle">WV</text>
+<line x1="705.0" y1="548.0" x2="615.0" y2="548.0" stroke="#D8B4FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="645.0" y="538.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#D8B4FF" stroke-width="1.4"/>
+<text x="660.0" y="552.0" fill="#D8B4FF" font-size="10" font-weight="bold" text-anchor="middle">GR</text>
+<line x1="615.0" y1="548.0" x2="705.0" y2="420.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="705.0" y1="420.0" x2="705.0" y2="484.0" stroke="#D8B4FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="681.5" y="442.0" width="47.0" height="20" rx="10" fill="#0D1119" stroke="#D8B4FF" stroke-width="1.4"/>
+<text x="705.0" y="456.0" fill="#D8B4FF" font-size="10" font-weight="bold" text-anchor="middle">GR+SB</text>
+<line x1="705.0" y1="484.0" x2="615.0" y2="484.0" stroke="#C7A0FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="645.0" y="474.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#C7A0FF" stroke-width="1.4"/>
+<text x="660.0" y="488.0" fill="#C7A0FF" font-size="10" font-weight="bold" text-anchor="middle">SJ</text>
+<line x1="705.0" y1="548.0" x2="705.0" y2="484.0" stroke="#D8B4FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="681.5" y="506.0" width="47.0" height="20" rx="10" fill="#0D1119" stroke="#D8B4FF" stroke-width="1.4"/>
+<text x="705.0" y="520.0" fill="#D8B4FF" font-size="10" font-weight="bold" text-anchor="middle">GR+SB</text>
+<line x1="615.0" y1="676.0" x2="795.0" y2="612.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="795.0" y1="612.0" x2="795.0" y2="548.0" stroke="#D9A0FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="771.5" y="570.0" width="47.0" height="20" rx="10" fill="#0D1119" stroke="#D9A0FF" stroke-width="1.4"/>
+<text x="795.0" y="584.0" fill="#D9A0FF" font-size="10" font-weight="bold" text-anchor="middle">WV+SM</text>
+<line x1="795.0" y1="548.0" x2="795.0" y2="484.0" stroke="#FF9AAE" stroke-width="2.6" opacity="0.9"/>
+<rect x="775.0" y="506.0" width="40.0" height="20" rx="10" fill="#0D1119" stroke="#FF9AAE" stroke-width="1.4"/>
+<text x="795.0" y="520.0" fill="#FF9AAE" font-size="10" font-weight="bold" text-anchor="middle">BOSS</text>
+<line x1="795.0" y1="484.0" x2="885.0" y2="484.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="885.0" y1="484.0" x2="975.0" y2="484.0" stroke="#C9D4E5" stroke-width="2.6" opacity="0.9"/>
+<rect x="892.5" y="474.0" width="75.0" height="20" rx="10" fill="#0D1119" stroke="#C9D4E5" stroke-width="1.4"/>
+<text x="930.0" y="488.0" fill="#C9D4E5" font-size="10" font-weight="bold" text-anchor="middle">5 TIRS+SM</text>
+<line x1="975.0" y1="484.0" x2="975.0" y2="420.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="975.0" y1="420.0" x2="1065.0" y2="420.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="885.0" y1="612.0" x2="795.0" y2="612.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="885.0" y1="676.0" x2="885.0" y2="612.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="885.0" y1="676.0" x2="975.0" y2="676.0" stroke="#9FE8FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="915.0" y="666.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#9FE8FF" stroke-width="1.4"/>
+<text x="930.0" y="680.0" fill="#9FE8FF" font-size="10" font-weight="bold" text-anchor="middle">IC</text>
+<line x1="975.0" y1="676.0" x2="1065.0" y2="676.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="885.0" y1="612.0" x2="885.0" y2="676.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1695.0" y1="740.0" x2="1785.0" y2="676.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1785.0" y1="676.0" x2="1875.0" y2="612.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1875.0" y1="612.0" x2="1875.0" y2="548.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1875.0" y1="548.0" x2="1965.0" y2="548.0" stroke="#D8B4FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="1905.0" y="538.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#D8B4FF" stroke-width="1.4"/>
+<text x="1920.0" y="552.0" fill="#D8B4FF" font-size="10" font-weight="bold" text-anchor="middle">GR</text>
+<line x1="1965.0" y1="548.0" x2="1965.0" y2="484.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1965.0" y1="484.0" x2="1965.0" y2="420.0" stroke="#FF9AAE" stroke-width="2.6" opacity="0.9"/>
+<rect x="1945.0" y="442.0" width="40.0" height="20" rx="10" fill="#0D1119" stroke="#FF9AAE" stroke-width="1.4"/>
+<text x="1965.0" y="456.0" fill="#FF9AAE" font-size="10" font-weight="bold" text-anchor="middle">BOSS</text>
+<line x1="1965.0" y1="420.0" x2="2055.0" y2="484.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1875.0" y1="548.0" x2="1875.0" y2="484.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1875.0" y1="484.0" x2="1785.0" y2="484.0" stroke="#F0B7FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="1806.5" y="474.0" width="47.0" height="20" rx="10" fill="#0D1119" stroke="#F0B7FF" stroke-width="1.4"/>
+<text x="1830.0" y="488.0" fill="#F0B7FF" font-size="10" font-weight="bold" text-anchor="middle">XR+SJ</text>
+<line x1="1785.0" y1="484.0" x2="1785.0" y2="420.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1785.0" y1="420.0" x2="1785.0" y2="356.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1785.0" y1="356.0" x2="1695.0" y2="356.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1065.0" y1="420.0" x2="1155.0" y2="420.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1155.0" y1="420.0" x2="1155.0" y2="356.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1155.0" y1="356.0" x2="1245.0" y2="356.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1245.0" y1="356.0" x2="1335.0" y2="356.0" stroke="#FFC65C" stroke-width="2.6" opacity="0.9"/>
+<rect x="1256.0" y="346.0" width="68.0" height="20" rx="10" fill="#0D1119" stroke="#FFC65C" stroke-width="1.4"/>
+<text x="1290.0" y="360.0" fill="#FFC65C" font-size="10" font-weight="bold" text-anchor="middle">SA+PL+SM</text>
+<line x1="1335.0" y1="356.0" x2="1425.0" y2="356.0" stroke="#FF9AAE" stroke-width="2.6" opacity="0.9"/>
+<rect x="1360.0" y="346.0" width="40.0" height="20" rx="10" fill="#0D1119" stroke="#FF9AAE" stroke-width="1.4"/>
+<text x="1380.0" y="360.0" fill="#FF9AAE" font-size="10" font-weight="bold" text-anchor="middle">BOSS</text>
+<line x1="1425.0" y1="356.0" x2="1515.0" y2="356.0" stroke="#C9D4E5" stroke-width="2.6" opacity="0.9"/>
+<rect x="1432.5" y="346.0" width="75.0" height="20" rx="10" fill="#0D1119" stroke="#C9D4E5" stroke-width="1.4"/>
+<text x="1470.0" y="360.0" fill="#C9D4E5" font-size="10" font-weight="bold" text-anchor="middle">5 TIRS+ET</text>
+<line x1="1515.0" y1="356.0" x2="1605.0" y2="356.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1605.0" y1="356.0" x2="1695.0" y2="356.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1245.0" y1="356.0" x2="1245.0" y2="292.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1245.0" y1="292.0" x2="1245.0" y2="228.0" stroke="#F0B7FF" stroke-width="2.6" opacity="0.9"/>
+<rect x="1230.0" y="250.0" width="30.0" height="20" rx="10" fill="#0D1119" stroke="#F0B7FF" stroke-width="1.4"/>
+<text x="1245.0" y="264.0" fill="#F0B7FF" font-size="10" font-weight="bold" text-anchor="middle">XR</text>
+<line x1="1245.0" y1="228.0" x2="1245.0" y2="164.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+<line x1="1245.0" y1="228.0" x2="1335.0" y2="228.0" stroke="#3B495E" stroke-width="2.0" stroke-dasharray="5 5" opacity="0.9"/>
+</g>
+<g id="rooms">
+<rect x="756.0" y="1035.0" width="78" height="50" rx="9" fill="#63D6FF" fill-opacity="0.32" stroke="#63D6FF" stroke-width="2.4"/>
+<text x="795.0" y="1058.0" fill="#FFFFFF" font-size="9.5" text-anchor="middle">Atterrissage</text>
+<rect x="666.0" y="1035.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#63D6FF" stroke-width="1.4"/>
+<text x="705.0" y="1058.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Relais veille…</text>
+<text x="675.0" y="1077.0" fill="#9BE7C4" font-size="11" font-weight="bold">⌂</text>
+<rect x="756.0" y="971.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#63D6FF" stroke-width="1.4"/>
+<text x="795.0" y="994.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Hall d&#x27;éveil</text>
+<circle cx="822.0" cy="982.0" r="10" fill="#0D1119" stroke="#7FE3FF" stroke-width="1.7"/>
+<text x="822.0" y="985.0" fill="#7FE3FF" font-size="8.5" font-weight="bold" text-anchor="middle">CB</text>
+<rect x="666.0" y="971.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#63D6FF" stroke-width="1.4"/>
+<text x="705.0" y="994.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Galeries de q…</text>
+<rect x="576.0" y="971.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#63D6FF" stroke-width="1.4"/>
+<text x="615.0" y="994.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Conduit des b…</text>
+<circle cx="642.0" cy="982.0" r="10" fill="#0D1119" stroke="#FFD166" stroke-width="1.7"/>
+<text x="642.0" y="985.0" fill="#FFD166" font-size="8.5" font-weight="bold" text-anchor="middle">MB</text>
+<rect x="756.0" y="907.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#63D6FF" stroke-width="1.4"/>
+<text x="795.0" y="930.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Chambre de fl…</text>
+<circle cx="822.0" cy="918.0" r="10" fill="#0D1119" stroke="#FF8F6B" stroke-width="1.7"/>
+<text x="822.0" y="921.0" fill="#FF8F6B" font-size="8.5" font-weight="bold" text-anchor="middle">MS</text>
+<rect x="846.0" y="907.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#63D6FF" stroke-width="1.4"/>
+<text x="885.0" y="930.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Arche brisée</text>
+<rect x="846.0" y="971.0" width="78" height="50" rx="9" fill="#63D6FF" fill-opacity="0.32" stroke="#63D6FF" stroke-width="2.4"/>
+<text x="885.0" y="994.0" fill="#FFFFFF" font-size="9.5" text-anchor="middle">Gardien de ve…</text>
+<text x="885.0" y="1010.0" fill="#FFC9C9" font-size="11" font-weight="bold" text-anchor="middle">★ BOSS</text>
+<rect x="936.0" y="971.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#63D6FF" stroke-width="1.4"/>
+<text x="975.0" y="994.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Portail nord</text>
+<rect x="1026.0" y="971.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#63D6FF" stroke-width="1.4"/>
+<text x="1065.0" y="994.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Conduit chaud</text>
+<rect x="1116.0" y="971.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#63D6FF" stroke-width="1.4"/>
+<text x="1155.0" y="994.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Porte thermiq…</text>
+<rect x="576.0" y="907.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#63D6FF" stroke-width="1.4"/>
+<text x="615.0" y="930.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Liaison marais</text>
+<rect x="1206.0" y="971.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#63D6FF" stroke-width="1.4"/>
+<text x="1245.0" y="994.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Conduit sud</text>
+<rect x="486.0" y="907.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#76D96C" stroke-width="1.4"/>
+<text x="525.0" y="930.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Bordure humide</text>
+<rect x="396.0" y="907.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#76D96C" stroke-width="1.4"/>
+<text x="435.0" y="930.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Racines profo…</text>
+<circle cx="462.0" cy="918.0" r="10" fill="#0D1119" stroke="#FFB45C" stroke-width="1.7"/>
+<text x="462.0" y="921.0" fill="#FFB45C" font-size="8.5" font-weight="bold" text-anchor="middle">BM</text>
+<rect x="396.0" y="843.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#76D96C" stroke-width="1.4"/>
+<text x="435.0" y="866.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Tunnels de sp…</text>
+<rect x="306.0" y="843.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#76D96C" stroke-width="1.4"/>
+<text x="345.0" y="866.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Galerie basse</text>
+<rect x="486.0" y="843.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#76D96C" stroke-width="1.4"/>
+<text x="525.0" y="866.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Coffre de sève</text>
+<circle cx="552.0" cy="854.0" r="10" fill="#0D1119" stroke="#FF9AAE" stroke-width="1.7"/>
+<text x="552.0" y="857.0" fill="#FF9AAE" font-size="8.5" font-weight="bold" text-anchor="middle">ET</text>
+<rect x="576.0" y="843.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#76D96C" stroke-width="1.4"/>
+<text x="615.0" y="866.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Vieux puits</text>
+<rect x="396.0" y="779.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#76D96C" stroke-width="1.4"/>
+<text x="435.0" y="802.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Escalier de l…</text>
+<rect x="396.0" y="715.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#76D96C" stroke-width="1.4"/>
+<text x="435.0" y="738.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Hautes fronda…</text>
+<circle cx="462.0" cy="726.0" r="10" fill="#0D1119" stroke="#A6F28C" stroke-width="1.7"/>
+<text x="462.0" y="729.0" fill="#A6F28C" font-size="8.5" font-weight="bold" text-anchor="middle">HJ</text>
+<rect x="486.0" y="715.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#76D96C" stroke-width="1.4"/>
+<text x="525.0" y="738.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Serre oubliée</text>
+<circle cx="552.0" cy="726.0" r="10" fill="#0D1119" stroke="#A8F07A" stroke-width="1.7"/>
+<text x="552.0" y="729.0" fill="#A8F07A" font-size="8.5" font-weight="bold" text-anchor="middle">SP</text>
+<rect x="306.0" y="779.0" width="78" height="50" rx="9" fill="#76D96C" fill-opacity="0.32" stroke="#76D96C" stroke-width="2.4"/>
+<text x="345.0" y="802.0" fill="#FFFFFF" font-size="9.5" text-anchor="middle">Cuve fongique</text>
+<text x="345.0" y="818.0" fill="#FFC9C9" font-size="11" font-weight="bold" text-anchor="middle">★ BOSS</text>
+<rect x="306.0" y="715.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#76D96C" stroke-width="1.4"/>
+<text x="345.0" y="738.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Carrefour</text>
+<rect x="576.0" y="779.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#76D96C" stroke-width="1.4"/>
+<text x="615.0" y="802.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Relais mousse</text>
+<text x="585.0" y="821.0" fill="#9BE7C4" font-size="11" font-weight="bold">⌂</text>
+<rect x="486.0" y="779.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#76D96C" stroke-width="1.4"/>
+<text x="525.0" y="802.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Hall de mousse</text>
+<rect x="486.0" y="651.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#76D96C" stroke-width="1.4"/>
+<text x="525.0" y="674.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Passage nord</text>
+<rect x="1116.0" y="907.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2673C" stroke-width="1.4"/>
+<text x="1155.0" y="930.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Entrée tiède</text>
+<rect x="1116.0" y="843.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2673C" stroke-width="1.4"/>
+<text x="1155.0" y="866.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Vestiaire the…</text>
+<circle cx="1182.0" cy="854.0" r="10" fill="#0D1119" stroke="#FF8A5C" stroke-width="1.7"/>
+<text x="1182.0" y="857.0" fill="#FF8A5C" font-size="8.5" font-weight="bold" text-anchor="middle">VS</text>
+<rect x="1206.0" y="843.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2673C" stroke-width="1.4"/>
+<text x="1245.0" y="866.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Couloir incan…</text>
+<rect x="1296.0" y="843.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2673C" stroke-width="1.4"/>
+<text x="1335.0" y="866.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Forge de rouge</text>
+<circle cx="1362.0" cy="854.0" r="10" fill="#0D1119" stroke="#FFE07A" stroke-width="1.7"/>
+<text x="1362.0" y="857.0" fill="#FFE07A" font-size="8.5" font-weight="bold" text-anchor="middle">BO</text>
+<rect x="1386.0" y="843.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2673C" stroke-width="1.4"/>
+<text x="1425.0" y="866.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Piste de fusi…</text>
+<rect x="1386.0" y="779.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2673C" stroke-width="1.4"/>
+<text x="1425.0" y="802.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Couronne de s…</text>
+<circle cx="1452.0" cy="790.0" r="10" fill="#0D1119" stroke="#FFC65C" stroke-width="1.7"/>
+<text x="1452.0" y="793.0" fill="#FFC65C" font-size="8.5" font-weight="bold" text-anchor="middle">SA</text>
+<rect x="1296.0" y="779.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2673C" stroke-width="1.4"/>
+<text x="1335.0" y="802.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Chambre des d…</text>
+<circle cx="1362.0" cy="790.0" r="10" fill="#0D1119" stroke="#FF7A7A" stroke-width="1.7"/>
+<text x="1362.0" y="793.0" fill="#FF7A7A" font-size="8.5" font-weight="bold" text-anchor="middle">PB</text>
+<rect x="1206.0" y="779.0" width="78" height="50" rx="9" fill="#F2673C" fill-opacity="0.32" stroke="#F2673C" stroke-width="2.4"/>
+<text x="1245.0" y="802.0" fill="#FFFFFF" font-size="9.5" text-anchor="middle">Four crématoi…</text>
+<text x="1245.0" y="818.0" fill="#FFC9C9" font-size="11" font-weight="bold" text-anchor="middle">★ BOSS</text>
+<rect x="1116.0" y="779.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2673C" stroke-width="1.4"/>
+<text x="1155.0" y="802.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Relais cendre</text>
+<text x="1125.0" y="821.0" fill="#9BE7C4" font-size="11" font-weight="bold">⌂</text>
+<rect x="1116.0" y="715.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2673C" stroke-width="1.4"/>
+<text x="1155.0" y="738.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Montée nord</text>
+<rect x="1206.0" y="715.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2673C" stroke-width="1.4"/>
+<text x="1245.0" y="738.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Cheminée nord</text>
+<rect x="1206.0" y="651.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2673C" stroke-width="1.4"/>
+<text x="1245.0" y="674.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Réserve therm…</text>
+<circle cx="1272.0" cy="662.0" r="10" fill="#0D1119" stroke="#FFD08A" stroke-width="1.7"/>
+<text x="1272.0" y="665.0" fill="#FFD08A" font-size="8.5" font-weight="bold" text-anchor="middle">RT</text>
+<rect x="1116.0" y="651.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2673C" stroke-width="1.4"/>
+<text x="1155.0" y="674.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Haut four</text>
+<rect x="1476.0" y="843.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2673C" stroke-width="1.4"/>
+<text x="1515.0" y="866.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Conduit est</text>
+<rect x="1476.0" y="907.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2673C" stroke-width="1.4"/>
+<text x="1515.0" y="930.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Seuil marin</text>
+<rect x="1296.0" y="971.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2673C" stroke-width="1.4"/>
+<text x="1335.0" y="994.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Galerie chaude</text>
+<rect x="1386.0" y="971.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2673C" stroke-width="1.4"/>
+<text x="1425.0" y="994.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Soupape</text>
+<rect x="1566.0" y="907.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#4E7BE8" stroke-width="1.4"/>
+<text x="1605.0" y="930.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Rivage noyé</text>
+<rect x="1656.0" y="907.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#4E7BE8" stroke-width="1.4"/>
+<text x="1695.0" y="930.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Écueils lumin…</text>
+<circle cx="1722.0" cy="918.0" r="10" fill="#0D1119" stroke="#6FA8FF" stroke-width="1.7"/>
+<text x="1722.0" y="921.0" fill="#6FA8FF" font-size="8.5" font-weight="bold" text-anchor="middle">GS</text>
+<rect x="1656.0" y="971.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#4E7BE8" stroke-width="1.4"/>
+<text x="1695.0" y="994.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Relais bulle</text>
+<text x="1665.0" y="1013.0" fill="#9BE7C4" font-size="11" font-weight="bold">⌂</text>
+<rect x="1656.0" y="843.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#4E7BE8" stroke-width="1.4"/>
+<text x="1695.0" y="866.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Canyon liquide</text>
+<rect x="1746.0" y="843.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#4E7BE8" stroke-width="1.4"/>
+<text x="1785.0" y="866.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Grotte de gla…</text>
+<circle cx="1812.0" cy="854.0" r="10" fill="#0D1119" stroke="#9FE8FF" stroke-width="1.7"/>
+<text x="1812.0" y="857.0" fill="#9FE8FF" font-size="8.5" font-weight="bold" text-anchor="middle">IC</text>
+<rect x="1746.0" y="779.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#4E7BE8" stroke-width="1.4"/>
+<text x="1785.0" y="802.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Cathédrale en…</text>
+<circle cx="1812.0" cy="790.0" r="10" fill="#0D1119" stroke="#FF9B7A" stroke-width="1.7"/>
+<text x="1812.0" y="793.0" fill="#FF9B7A" font-size="8.5" font-weight="bold" text-anchor="middle">PL</text>
+<rect x="1836.0" y="779.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#4E7BE8" stroke-width="1.4"/>
+<text x="1875.0" y="802.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Estuaire</text>
+<rect x="1836.0" y="843.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#4E7BE8" stroke-width="1.4"/>
+<text x="1875.0" y="866.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Trésor des ma…</text>
+<circle cx="1902.0" cy="854.0" r="10" fill="#0D1119" stroke="#FF6F9C" stroke-width="1.7"/>
+<text x="1902.0" y="857.0" fill="#FF6F9C" font-size="8.5" font-weight="bold" text-anchor="middle">SM</text>
+<rect x="1656.0" y="779.0" width="78" height="50" rx="9" fill="#4E7BE8" fill-opacity="0.32" stroke="#4E7BE8" stroke-width="2.4"/>
+<text x="1695.0" y="802.0" fill="#FFFFFF" font-size="9.5" text-anchor="middle">Antre de la s…</text>
+<text x="1695.0" y="818.0" fill="#FFC9C9" font-size="11" font-weight="bold" text-anchor="middle">★ BOSS</text>
+<rect x="1566.0" y="779.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#4E7BE8" stroke-width="1.4"/>
+<text x="1605.0" y="802.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Remontée</text>
+<rect x="1566.0" y="715.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#4E7BE8" stroke-width="1.4"/>
+<text x="1605.0" y="738.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Montée aquati…</text>
+<rect x="1656.0" y="715.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#4E7BE8" stroke-width="1.4"/>
+<text x="1695.0" y="738.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Pont submergé</text>
+<rect x="1746.0" y="715.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#4E7BE8" stroke-width="1.4"/>
+<text x="1785.0" y="738.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Coffre des ma…</text>
+<circle cx="1812.0" cy="726.0" r="10" fill="#0D1119" stroke="#FF9AAE" stroke-width="1.7"/>
+<text x="1812.0" y="729.0" fill="#FF9AAE" font-size="8.5" font-weight="bold" text-anchor="middle">ET</text>
+<rect x="1476.0" y="971.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#4E7BE8" stroke-width="1.4"/>
+<text x="1515.0" y="994.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Faille sud</text>
+<rect x="576.0" y="651.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#B06BE0" stroke-width="1.4"/>
+<text x="615.0" y="674.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Pied du cloch…</text>
+<rect x="576.0" y="587.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#B06BE0" stroke-width="1.4"/>
+<text x="615.0" y="610.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Vitraux fissu…</text>
+<circle cx="642.0" cy="598.0" r="10" fill="#0D1119" stroke="#D9A0FF" stroke-width="1.7"/>
+<text x="642.0" y="601.0" fill="#D9A0FF" font-size="8.5" font-weight="bold" text-anchor="middle">WV</text>
+<rect x="666.0" y="587.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#B06BE0" stroke-width="1.4"/>
+<text x="705.0" y="610.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Passage spect…</text>
+<rect x="666.0" y="523.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#B06BE0" stroke-width="1.4"/>
+<text x="705.0" y="546.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Cloître suspe…</text>
+<circle cx="732.0" cy="534.0" r="10" fill="#0D1119" stroke="#D8B4FF" stroke-width="1.7"/>
+<text x="732.0" y="537.0" fill="#D8B4FF" font-size="8.5" font-weight="bold" text-anchor="middle">GR</text>
+<rect x="576.0" y="523.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#B06BE0" stroke-width="1.4"/>
+<text x="615.0" y="546.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Chambre des é…</text>
+<circle cx="642.0" cy="534.0" r="10" fill="#0D1119" stroke="#8CE8C0" stroke-width="1.7"/>
+<text x="642.0" y="537.0" fill="#8CE8C0" font-size="8.5" font-weight="bold" text-anchor="middle">SB</text>
+<rect x="666.0" y="459.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#B06BE0" stroke-width="1.4"/>
+<text x="705.0" y="482.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Flèche haute</text>
+<circle cx="732.0" cy="470.0" r="10" fill="#0D1119" stroke="#C7A0FF" stroke-width="1.7"/>
+<text x="732.0" y="473.0" fill="#C7A0FF" font-size="8.5" font-weight="bold" text-anchor="middle">SJ</text>
+<rect x="576.0" y="459.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#B06BE0" stroke-width="1.4"/>
+<text x="615.0" y="482.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Bibliothèque …</text>
+<circle cx="642.0" cy="470.0" r="10" fill="#0D1119" stroke="#F0B7FF" stroke-width="1.7"/>
+<text x="642.0" y="473.0" fill="#F0B7FF" font-size="8.5" font-weight="bold" text-anchor="middle">XR</text>
+<rect x="756.0" y="587.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#B06BE0" stroke-width="1.4"/>
+<text x="795.0" y="610.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Nef centrale</text>
+<rect x="756.0" y="523.0" width="78" height="50" rx="9" fill="#B06BE0" fill-opacity="0.32" stroke="#B06BE0" stroke-width="2.4"/>
+<text x="795.0" y="546.0" fill="#FFFFFF" font-size="9.5" text-anchor="middle">Autel de l&#x27;on…</text>
+<text x="795.0" y="562.0" fill="#FFC9C9" font-size="11" font-weight="bold" text-anchor="middle">★ BOSS</text>
+<rect x="756.0" y="459.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#B06BE0" stroke-width="1.4"/>
+<text x="795.0" y="482.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Sanctum</text>
+<rect x="846.0" y="459.0" width="78" height="50" rx="9" fill="#B06BE0" fill-opacity="0.32" stroke="#B06BE0" stroke-width="2.4"/>
+<text x="885.0" y="482.0" fill="#FFFFFF" font-size="9.5" text-anchor="middle">Porte dorée</text>
+<rect x="936.0" y="459.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#B06BE0" stroke-width="1.4"/>
+<text x="975.0" y="482.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Escalier d&#x27;or</text>
+<rect x="936.0" y="395.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#B06BE0" stroke-width="1.4"/>
+<text x="975.0" y="418.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Haute nef</text>
+<rect x="846.0" y="587.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#B06BE0" stroke-width="1.4"/>
+<text x="885.0" y="610.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Nef basse</text>
+<rect x="846.0" y="651.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#B06BE0" stroke-width="1.4"/>
+<text x="885.0" y="674.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Jonction ouest</text>
+<rect x="936.0" y="651.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#B06BE0" stroke-width="1.4"/>
+<text x="975.0" y="674.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Pont de givre</text>
+<rect x="1026.0" y="651.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#B06BE0" stroke-width="1.4"/>
+<text x="1065.0" y="674.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Couloir de ro…</text>
+<rect x="666.0" y="395.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#B06BE0" stroke-width="1.4"/>
+<text x="705.0" y="418.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Relais du clo…</text>
+<text x="675.0" y="437.0" fill="#9BE7C4" font-size="11" font-weight="bold">⌂</text>
+<rect x="1836.0" y="587.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#9AA9BA" stroke-width="1.4"/>
+<text x="1875.0" y="610.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Escalier roui…</text>
+<rect x="1746.0" y="651.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#9AA9BA" stroke-width="1.4"/>
+<text x="1785.0" y="674.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Accès nécropo…</text>
+<rect x="1836.0" y="523.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#9AA9BA" stroke-width="1.4"/>
+<text x="1875.0" y="546.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Darse désaffe…</text>
+<rect x="1926.0" y="523.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#9AA9BA" stroke-width="1.4"/>
+<text x="1965.0" y="546.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Tour blindée</text>
+<circle cx="1992.0" cy="534.0" r="10" fill="#0D1119" stroke="#FFD08A" stroke-width="1.7"/>
+<text x="1992.0" y="537.0" fill="#FFD08A" font-size="8.5" font-weight="bold" text-anchor="middle">RT</text>
+<rect x="1926.0" y="459.0" width="78" height="50" rx="9" fill="#9AA9BA" fill-opacity="0.32" stroke="#9AA9BA" stroke-width="2.4"/>
+<text x="1965.0" y="482.0" fill="#FFFFFF" font-size="9.5" text-anchor="middle">Salle des gar…</text>
+<text x="1965.0" y="498.0" fill="#FFC9C9" font-size="11" font-weight="bold" text-anchor="middle">★ BOSS</text>
+<rect x="2016.0" y="459.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#9AA9BA" stroke-width="1.4"/>
+<text x="2055.0" y="482.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Laboratoire d…</text>
+<circle cx="2082.0" cy="470.0" r="10" fill="#0D1119" stroke="#FFD08A" stroke-width="1.7"/>
+<text x="2082.0" y="473.0" fill="#FFD08A" font-size="8.5" font-weight="bold" text-anchor="middle">RT</text>
+<rect x="1836.0" y="459.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#9AA9BA" stroke-width="1.4"/>
+<text x="1875.0" y="482.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Observatoire</text>
+<circle cx="1902.0" cy="470.0" r="10" fill="#0D1119" stroke="#FF9AAE" stroke-width="1.7"/>
+<text x="1902.0" y="473.0" fill="#FF9AAE" font-size="8.5" font-weight="bold" text-anchor="middle">ET</text>
+<rect x="1746.0" y="459.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#9AA9BA" stroke-width="1.4"/>
+<text x="1785.0" y="482.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Passerelle no…</text>
+<rect x="1746.0" y="395.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#9AA9BA" stroke-width="1.4"/>
+<text x="1785.0" y="418.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Couloir spect…</text>
+<rect x="1746.0" y="331.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#9AA9BA" stroke-width="1.4"/>
+<text x="1785.0" y="354.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Pont nord</text>
+<rect x="1926.0" y="395.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#9AA9BA" stroke-width="1.4"/>
+<text x="1965.0" y="418.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Relais blindé</text>
+<text x="1935.0" y="437.0" fill="#9BE7C4" font-size="11" font-weight="bold">⌂</text>
+<rect x="1116.0" y="395.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2C24A" stroke-width="1.4"/>
+<text x="1155.0" y="418.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Relais solaire</text>
+<text x="1125.0" y="437.0" fill="#9BE7C4" font-size="11" font-weight="bold">⌂</text>
+<rect x="1116.0" y="331.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2C24A" stroke-width="1.4"/>
+<text x="1155.0" y="354.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Portique sola…</text>
+<rect x="1206.0" y="331.0" width="78" height="50" rx="9" fill="#F2C24A" fill-opacity="0.32" stroke="#F2C24A" stroke-width="2.4"/>
+<text x="1245.0" y="354.0" fill="#FFFFFF" font-size="9.5" text-anchor="middle">Cercle des so…</text>
+<rect x="1296.0" y="331.0" width="78" height="50" rx="9" fill="#F2C24A" fill-opacity="0.32" stroke="#F2C24A" stroke-width="2.4"/>
+<text x="1335.0" y="354.0" fill="#FFFFFF" font-size="9.5" text-anchor="middle">Dragon de cui…</text>
+<text x="1335.0" y="370.0" fill="#FFC9C9" font-size="11" font-weight="bold" text-anchor="middle">★ BOSS</text>
+<rect x="1386.0" y="331.0" width="78" height="50" rx="9" fill="#F2C24A" fill-opacity="0.32" stroke="#F2C24A" stroke-width="2.4"/>
+<text x="1425.0" y="354.0" fill="#FFFFFF" font-size="9.5" text-anchor="middle">Cœur illumina…</text>
+<text x="1425.0" y="370.0" fill="#FFC9C9" font-size="11" font-weight="bold" text-anchor="middle">★ BOSS</text>
+<rect x="1476.0" y="331.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2C24A" stroke-width="1.4"/>
+<text x="1515.0" y="354.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Aile est</text>
+<rect x="1566.0" y="331.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2C24A" stroke-width="1.4"/>
+<text x="1605.0" y="354.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Jonction est</text>
+<rect x="1656.0" y="331.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2C24A" stroke-width="1.4"/>
+<text x="1695.0" y="354.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Pont du noyau</text>
+<rect x="1206.0" y="267.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2C24A" stroke-width="1.4"/>
+<text x="1245.0" y="290.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Escalier d&#x27;or</text>
+<rect x="1026.0" y="395.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#F2C24A" stroke-width="1.4"/>
+<text x="1065.0" y="418.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Avant-portique</text>
+<rect x="1206.0" y="203.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#C9A8FF" stroke-width="1.4"/>
+<text x="1245.0" y="226.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Faille invisi…</text>
+<rect x="1206.0" y="139.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#C9A8FF" stroke-width="1.4"/>
+<text x="1245.0" y="162.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Salle miroir</text>
+<circle cx="1272.0" cy="150.0" r="10" fill="#0D1119" stroke="#FF9AAE" stroke-width="1.7"/>
+<text x="1272.0" y="153.0" fill="#FF9AAE" font-size="8.5" font-weight="bold" text-anchor="middle">ET</text>
+<rect x="1296.0" y="203.0" width="78" height="50" rx="9" fill="#141A25" fill-opacity="0.96" stroke="#C9A8FF" stroke-width="1.4"/>
+<text x="1335.0" y="226.0" fill="#D6E0F0" font-size="9.5" text-anchor="middle">Archives inte…</text>
+<circle cx="1362.0" cy="214.0" r="10" fill="#0D1119" stroke="#FFD08A" stroke-width="1.7"/>
+<text x="1362.0" y="217.0" fill="#FFD08A" font-size="8.5" font-weight="bold" text-anchor="middle">RT</text>
+</g>
+<g id="legend">
+<line x1="60" y1="1152" x2="2110" y2="1152" stroke="#263247" stroke-width="2"/>
+<text x="60" y="1188" fill="#F2F6FF" font-size="18" font-weight="bold">LÉGENDE — ZONES</text>
+<rect x="60" y="1202" width="26" height="26" rx="6" fill="#63D6FF" fill-opacity="0.25" stroke="#63D6FF" stroke-width="2"/>
+<text x="100" y="1220" fill="#E5ECF8" font-size="14">Cristallerie d&#x27;Aurore</text>
+<text x="100" y="1236" fill="#7E8CA3" font-size="11">Surface lumineuse, tutoriel et premier boss</text>
+<rect x="620" y="1202" width="26" height="26" rx="6" fill="#76D96C" fill-opacity="0.25" stroke="#76D96C" stroke-width="2"/>
+<text x="660" y="1220" fill="#E5ECF8" font-size="14">Marais de Mousse</text>
+<text x="660" y="1236" fill="#7E8CA3" font-size="11">Labyrinthe vertical, bombes et saut haut</text>
+<rect x="60" y="1244" width="26" height="26" rx="6" fill="#F2673C" fill-opacity="0.25" stroke="#F2673C" stroke-width="2"/>
+<text x="100" y="1262" fill="#E5ECF8" font-size="14">Fournaise de Rouille</text>
+<text x="100" y="1278" fill="#7E8CA3" font-size="11">Combustion, vitesse et armures</text>
+<rect x="620" y="1244" width="26" height="26" rx="6" fill="#4E7BE8" fill-opacity="0.25" stroke="#4E7BE8" stroke-width="2"/>
+<text x="660" y="1262" fill="#E5ECF8" font-size="14">Abysses de Givre</text>
+<text x="660" y="1278" fill="#7E8CA3" font-size="11">Zone noyée, gravité, glace et plasma</text>
+<rect x="60" y="1286" width="26" height="26" rx="6" fill="#B06BE0" fill-opacity="0.25" stroke="#B06BE0" stroke-width="2"/>
+<text x="100" y="1304" fill="#E5ECF8" font-size="14">Cathédrale d&#x27;Améthyste</text>
+<text x="100" y="1320" fill="#7E8CA3" font-size="11">Onde, grappin, ressort, space-jump, rayons X</text>
+<rect x="620" y="1286" width="26" height="26" rx="6" fill="#9AA9BA" fill-opacity="0.25" stroke="#9AA9BA" stroke-width="2"/>
+<text x="660" y="1304" fill="#E5ECF8" font-size="14">Nécropole Mécanique</text>
+<text x="660" y="1320" fill="#7E8CA3" font-size="11">Laboratoire de fusion, réserves et boss blindé</text>
+<rect x="60" y="1328" width="26" height="26" rx="6" fill="#F2C24A" fill-opacity="0.25" stroke="#F2C24A" stroke-width="2"/>
+<text x="100" y="1346" fill="#E5ECF8" font-size="14">Noyau Solaire</text>
+<text x="100" y="1362" fill="#7E8CA3" font-size="11">Forge de sorts, gardien et boss final</text>
+<rect x="620" y="1328" width="26" height="26" rx="6" fill="#C9A8FF" fill-opacity="0.25" stroke="#C9A8FF" stroke-width="2"/>
+<text x="660" y="1346" fill="#E5ECF8" font-size="14">Nexus d&#x27;Outre-Monde</text>
+<text x="660" y="1362" fill="#7E8CA3" font-size="11">Zone cachée, dernière réserve et ending alternatif</text>
+<text x="1180" y="1188" fill="#F2F6FF" font-size="18" font-weight="bold">LÉGENDE — CAPACITÉS</text>
+<text x="1180" y="1218" fill="#7FE3FF" font-size="13" font-weight="bold">CB</text>
+<text x="1222" y="1218" fill="#C3CFE0" font-size="12">Charge</text>
+<text x="1180" y="1252" fill="#9FE8FF" font-size="13" font-weight="bold">IC</text>
+<text x="1222" y="1252" fill="#C3CFE0" font-size="12">Glace</text>
+<text x="1180" y="1286" fill="#A8F07A" font-size="13" font-weight="bold">SP</text>
+<text x="1222" y="1286" fill="#C3CFE0" font-size="12">Spazer</text>
+<text x="1180" y="1320" fill="#FF9B7A" font-size="13" font-weight="bold">PL</text>
+<text x="1222" y="1320" fill="#C3CFE0" font-size="12">Plasma</text>
+<text x="1180" y="1354" fill="#D9A0FF" font-size="13" font-weight="bold">WV</text>
+<text x="1222" y="1354" fill="#C3CFE0" font-size="12">Onde</text>
+<text x="1180" y="1388" fill="#FFD166" font-size="13" font-weight="bold">MB</text>
+<text x="1222" y="1388" fill="#C3CFE0" font-size="12">Morph Ball</text>
+<text x="1180" y="1422" fill="#FFB45C" font-size="13" font-weight="bold">BM</text>
+<text x="1222" y="1422" fill="#C3CFE0" font-size="12">Bombes</text>
+<text x="1180" y="1456" fill="#FF7A7A" font-size="13" font-weight="bold">PB</text>
+<text x="1222" y="1456" fill="#C3CFE0" font-size="12">Power Bomb</text>
+<text x="1180" y="1490" fill="#FF8F6B" font-size="13" font-weight="bold">MS</text>
+<text x="1222" y="1490" fill="#C3CFE0" font-size="12">Missiles</text>
+<text x="1180" y="1524" fill="#FF6F9C" font-size="13" font-weight="bold">SM</text>
+<text x="1222" y="1524" fill="#C3CFE0" font-size="12">Super Missiles</text>
+<text x="1180" y="1558" fill="#A6F28C" font-size="13" font-weight="bold">HJ</text>
+<text x="1222" y="1558" fill="#C3CFE0" font-size="12">High Jump</text>
+<text x="1180" y="1592" fill="#C7A0FF" font-size="13" font-weight="bold">SJ</text>
+<text x="1222" y="1592" fill="#C3CFE0" font-size="12">Space Jump</text>
+<text x="1480" y="1218" fill="#8CE8C0" font-size="13" font-weight="bold">SB</text>
+<text x="1522" y="1218" fill="#C3CFE0" font-size="12">Spring Ball</text>
+<text x="1480" y="1252" fill="#FFC65C" font-size="13" font-weight="bold">SA</text>
+<text x="1522" y="1252" fill="#C3CFE0" font-size="12">Screw Attack</text>
+<text x="1480" y="1286" fill="#FFE07A" font-size="13" font-weight="bold">BO</text>
+<text x="1522" y="1286" fill="#C3CFE0" font-size="12">Speed Booster</text>
+<text x="1480" y="1320" fill="#FF8A5C" font-size="13" font-weight="bold">VS</text>
+<text x="1522" y="1320" fill="#C3CFE0" font-size="12">Varia</text>
+<text x="1480" y="1354" fill="#6FA8FF" font-size="13" font-weight="bold">GS</text>
+<text x="1522" y="1354" fill="#C3CFE0" font-size="12">Gravity</text>
+<text x="1480" y="1388" fill="#D8B4FF" font-size="13" font-weight="bold">GR</text>
+<text x="1522" y="1388" fill="#C3CFE0" font-size="12">Grappin</text>
+<text x="1480" y="1422" fill="#F0B7FF" font-size="13" font-weight="bold">XR</text>
+<text x="1522" y="1422" fill="#C3CFE0" font-size="12">Rayons X</text>
+<text x="1480" y="1456" fill="#FF9AAE" font-size="13" font-weight="bold">ET</text>
+<text x="1522" y="1456" fill="#C3CFE0" font-size="12">Réserve d&#x27;énergie</text>
+<text x="1480" y="1490" fill="#FFD08A" font-size="13" font-weight="bold">RT</text>
+<text x="1522" y="1490" fill="#C3CFE0" font-size="12">Réserve de missiles</text>
+</g>
+</svg>
