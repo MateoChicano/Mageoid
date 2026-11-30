@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dtomd5dxrdhbg"]
+
+[ext_resource type="PackedScene" uid="uid://5txt42x7efkl" path="res://Entities/player/player.tscn" id="1_nv0gl"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_ohtow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1egkq"]
+size = Vector2(1209, 202)
+
+[node name="Node2D" type="Node2D" unique_id=837867238]
+
+[node name="player" parent="." unique_id=817353588 instance=ExtResource("1_nv0gl")]
+position = Vector2(2, -162)
+
+[node name="RigidBody2D" type="StaticBody2D" parent="." unique_id=269186109]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="RigidBody2D" unique_id=945492554]
+modulate = Color(0.22745098, 1, 0.1254902, 1)
+scale = Vector2(1210.0001, 203)
+mesh = SubResource("QuadMesh_ohtow")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=913200953]
+shape = SubResource("RectangleShape2D_1egkq")

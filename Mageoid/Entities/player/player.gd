@@ -24,7 +24,27 @@ const invincibility_time: float = 2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if not UpgradeManager.ability_unlocked.is_connected(_on_ability_unlocked):
+		UpgradeManager.ability_unlocked.connect(_on_ability_unlocked)
 	heads_up_display.set_health(health)
+
+
+## Raccourci lisible pour les tests de capacité.
+func has_ability(ability: int) -> bool:
+	return UpgradeManager.has_ability(ability)
+
+
+## Force de saut actuelle (High Jump inclus).
+func get_jump_force() -> float:
+	var force := float(jumpforce)
+	if has_ability(PlayerAbilities.Ability.HIGH_JUMP):
+		force *= 1.2
+	return force
+
+
+func _on_ability_unlocked(ability: int) -> void:
+	if heads_up_display and heads_up_display.has_method("show_message"):
+		heads_up_display.show_message("Capacité débloquée : %s" % PlayerAbilities.get_display_name(ability))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -70,7 +90,7 @@ func get_input() -> void:
 	if Input.is_action_just_pressed("up"):
 		if is_morph:
 			is_morph = false
-			is_crouched = true
+			is_crouched = has_ability(PlayerAbilities.Ability.CROUCH)
 			can_jump = true
 		else:
 			is_crouched = false
@@ -86,27 +106,29 @@ func get_input() -> void:
 	
 	if Input.is_action_just_pressed("down") and is_on_floor():
 		if is_crouched:
-			is_crouched = false
-			is_morph = true
-			can_jump = false
-		else:
+			if has_ability(PlayerAbilities.Ability.MORPH_BALL):
+				is_crouched = false
+				is_morph = true
+				can_jump = false
+		elif has_ability(PlayerAbilities.Ability.CROUCH):
 			is_crouched = true
 
 	
 	if (Input.is_action_just_pressed("jump")):
 		is_crouched = false
+		var jump_force := get_jump_force()
 		if self.is_on_floor():
-			self.velocity.y = - jumpforce
-		elif self.is_on_wall():
+			self.velocity.y = - jump_force
+		elif self.is_on_wall() and has_ability(PlayerAbilities.Ability.WALL_JUMP):
 			walljump_timer.start()
 			can_move = false
-			self.velocity.y = - jumpforce
+			self.velocity.y = - jump_force
 			if facing == Vector2.LEFT:
-				self.velocity.x += jumpforce / 2.
+				self.velocity.x += jump_force / 2.
 				facing = Vector2.RIGHT
 				body_sprite.flip_h = false
 			else:
-				self.velocity.x -= jumpforce / 2.
+				self.velocity.x -= jump_force / 2.
 				facing = Vector2.LEFT
 				body_sprite.flip_h = true
 
@@ -114,11 +136,11 @@ func get_input() -> void:
 			pass
 	
 	if (Input.is_action_just_released("jump")):
-		if self.velocity.y < -jumpforce / 3.:
-			self.velocity.y = - jumpforce / 3.
+		if self.velocity.y < -get_jump_force() / 3.:
+			self.velocity.y = - get_jump_force() / 3.
 	
 		
-	if Input.is_action_just_pressed("grappling") and grapple_point:
+	if Input.is_action_just_pressed("grappling") and grapple_point and has_ability(PlayerAbilities.Ability.GRAPPLE_BEAM):
 		is_grappled = true
 		
 	if Input.is_action_just_released("grappling") and is_grappled:
@@ -126,7 +148,7 @@ func get_input() -> void:
 		self.velocity.y *= 1.5
 		self.velocity.x += facing.x * 200
 	
-	if Input.is_action_pressed("aim"):
+	if Input.is_action_pressed("aim") and has_ability(PlayerAbilities.Ability.AIM):
 		idle_timer.start()
 		handgun.visible = true
 		velocity.x /= 3

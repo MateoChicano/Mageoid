@@ -26,8 +26,8 @@ const BOMB_SCENE : PackedScene = preload("res://Entities/player/bullets/bomb.tsc
 var missile_scene : PackedScene = load("res://Entities/player/bullets/missile.tscn")
 
 var current_bullet : String
-var available_weapons : Array = ["Missile"]
-var current_weapon : String = available_weapons[0]
+var available_weapons : Array = []
+var current_weapon : String = ""
 var weapon_index : int = 0
 
 var max_ammo : int = 100
@@ -41,10 +41,10 @@ var is_spazer : bool = true
 func _ready() -> void:
 	self.visible = false
 	charge_ball.visible = false
-	for weapon in available_weapons :
-		heads_up_display.add_weapon(weapon)
+	if not UpgradeManager.ability_unlocked.is_connected(_on_ability_unlocked):
+		UpgradeManager.ability_unlocked.connect(_on_ability_unlocked)
+	_refresh_weapons()
 	heads_up_display.set_ammo(ammo)
-	heads_up_display.set_weapon(available_weapons[0])
 
 	match default_bullet :
 		Bullets.BULLET :
@@ -59,6 +59,43 @@ func _ready() -> void:
 			current_bullet = "lightning"
 	set_bullet(current_bullet)
 
+
+func _has_ability(ability: int) -> bool:
+	return UpgradeManager.has_ability(ability)
+
+
+func _on_ability_unlocked(_ability: int) -> void:
+	_refresh_weapons()
+
+
+## Reconstruit la liste des armes spéciales à partir des capacités débloquées.
+func _refresh_weapons() -> void:
+	if _has_ability(PlayerAbilities.Ability.MISSILES) and not available_weapons.has("Missile"):
+		_add_weapon("Missile")
+	if _has_ability(PlayerAbilities.Ability.SUPER_MISSILES) and not available_weapons.has("Super Missile"):
+		_add_weapon("Super Missile")
+
+	if available_weapons.is_empty():
+		current_weapon = ""
+		weapon_index = 0
+		return
+
+	if not available_weapons.has(current_weapon):
+		weapon_index = 0
+		current_weapon = available_weapons[0]
+		heads_up_display.set_weapon(current_weapon)
+		missile_scene = set_weapon(current_weapon)
+
+
+## Version publique pour les anciens objets de type WEAPON.
+func refresh_weapons() -> void:
+	_refresh_weapons()
+
+
+func _add_weapon(weapon_name: String) -> void:
+	available_weapons.append(weapon_name)
+	heads_up_display.add_weapon(weapon_name)
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
 	get_input()
@@ -70,20 +107,22 @@ func get_input() -> void :
 		self.rotation = player.get_facing().angle()
 	if Input.is_action_just_pressed("attack") :
 		if player.get_morph() :
-			is_charging = false
-			charge_timer.stop()
-			charge_ball.visible = false
-			var bomb_instance = BOMB_SCENE.instantiate()
-			bomb_instance.position = player.position
-			get_tree().current_scene.add_child(bomb_instance)
+			if _has_ability(PlayerAbilities.Ability.BOMBS) :
+				is_charging = false
+				charge_timer.stop()
+				charge_ball.visible = false
+				var bomb_instance = BOMB_SCENE.instantiate()
+				bomb_instance.position = player.position
+				get_tree().current_scene.add_child(bomb_instance)
+			return
 		else :
 			idle_timer.start()
 			charge_timer.start()
 			self.visible = true
-			if Input.is_action_pressed("weapon_switch") :
+			if Input.is_action_pressed("weapon_switch") and not available_weapons.is_empty() :
 				var ammo_consumed : int = 1
 				match current_weapon :
-					"super_missile" :
+					"Super Missile" :
 						ammo_consumed = 10
 
 				if ammo >= ammo_consumed :
@@ -102,7 +141,7 @@ func get_input() -> void :
 				shoot(player.get_facing())
 
 	if Input.is_action_pressed("attack") :
-		if Input.is_action_pressed("weapon_switch") or player.get_morph():
+		if not _has_ability(PlayerAbilities.Ability.CHARGE_BEAM) or Input.is_action_pressed("weapon_switch") or player.get_morph():
 			pass
 		else :
 			if charge_timer.time_left < 0.5 :
@@ -114,7 +153,7 @@ func get_input() -> void :
 					charge_ball.scale = Vector2(10,10)
 					player.blink()
 
-	if Input.is_action_just_pressed("weapon_select") :
+	if Input.is_action_just_pressed("weapon_select") and not available_weapons.is_empty() :
 		weapon_index = (weapon_index + 1) % available_weapons.size()
 		current_weapon = available_weapons[weapon_index]
 		heads_up_display.set_weapon(current_weapon)
@@ -143,25 +182,30 @@ func get_input() -> void :
 
 func shoot(dir : Vector2, modifier : String = "") -> void :
 	var offsets : Array[Vector2] = [Vector2.ZERO]
-	if is_spazer :
+	if is_spazer and _has_ability(PlayerAbilities.Ability.SPAZER) :
 		var perpendicular : Vector2 = dir.rotated(PI / 2.0).normalized() * spazer_spacing
 		offsets = [-perpendicular, Vector2.ZERO, perpendicular]
-	
+
+	if modifier :
 		var bullet_instance
-		if modifier :
-			match modifier :
-				"missile" :
-					bullet_instance = missile_scene.instantiate()
-				"charge" :
-					bullet_instance = CHARGED_BULET_SCENE.instantiate()
-					bullet_instance.scale = Vector2(2, 2)
-		else :
-			for offset : Vector2 in offsets :
-				bullet_instance = bullet_scene.instantiate()
-				get_tree().current_scene.add_child(bullet_instance)
-				bullet_instance.transform = self.get_node("cannon").global_transform
-				bullet_instance.position = self.get_node("cannon").global_position + offset
-				bullet_instance.rotation = dir.angle()
+		match modifier :
+			"missile" :
+				bullet_instance = missile_scene.instantiate()
+			"charge" :
+				bullet_instance = CHARGED_BULET_SCENE.instantiate()
+				bullet_instance.scale = Vector2(2, 2)
+			_ :
+				return
+		get_tree().current_scene.add_child(bullet_instance)
+		bullet_instance.transform = self.get_node("cannon").global_transform
+		bullet_instance.rotation = dir.angle()
+	else :
+		for offset : Vector2 in offsets :
+			var bullet_instance = bullet_scene.instantiate()
+			get_tree().current_scene.add_child(bullet_instance)
+			bullet_instance.transform = self.get_node("cannon").global_transform
+			bullet_instance.position = self.get_node("cannon").global_position + offset
+			bullet_instance.rotation = dir.angle()
 
 func set_weapon(weapon_name : String) -> PackedScene :
 	var weapon_path : String = "res://Entities/player/bullets/" + weapon_name.to_lower().replace(" ", "_") + ".tscn"
