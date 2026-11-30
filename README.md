@@ -27,6 +27,7 @@ Les actions sont configurables dans `Projet > Paramètres du projet > Input Map`
 - `Mageoid/levels/` : niveaux et éléments de niveau
 - `Mageoid/Interface/` : HUD et menus
 - `Mageoid/Items/` : objets et améliorations
+- `docs/UPGRADES.md` : gestion des capacités du joueur (`UpgradeManager`, `upgrade.tscn`)
 - `Pitch.txt` : notes d’intention / direction du projet
 - `docs/MAP_LAYOUT.md` : design de la map Metroidvania (zones colorées, noms, capacités et progression)
 - `docs/map_layout.svg` / `docs/map_layout.png` : carte schématique et son aperçu
