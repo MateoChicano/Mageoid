@@ -26,7 +26,7 @@ const BOMB_SCENE : PackedScene = preload("res://Entities/player/bullets/bomb.tsc
 ## Multiplicateur de degats applique au tir charge.
 const CHARGED_DAMAGE_MULTIPLIER : int = 5
 ## echelle du tir charge (le projectile charge est plus gros que le normal).
-const CHARGED_BULLET_SCALE : Vector2 = Vector2(3, 3)
+const CHARGED_BULLET_SCALE : Vector2 = Vector2(2, 2)
 ## Reduit la vitesse du tir charge
 const CHARGED_SPEED_MULTIPLIER : float =  0.4
 var missile_scene : PackedScene = load("res://Entities/player/bullets/missile.tscn")
@@ -193,20 +193,23 @@ func shoot(dir : Vector2, modifier : String = "") -> void :
 		offsets = [-perpendicular, Vector2.ZERO, perpendicular]
 
 	if modifier :
-		var bullet_instance
 		match modifier :
 			"missile" :
-				bullet_instance = missile_scene.instantiate()
+				var missile_instance = missile_scene.instantiate()
+				get_tree().current_scene.add_child(missile_instance)
+				missile_instance.global_position = self.get_node("cannon").global_position
+				missile_instance.rotation = dir.angle()
 			"charge" :
-				bullet_instance = bullet_scene.instantiate()
-				bullet_instance.damage *= CHARGED_DAMAGE_MULTIPLIER
-				bullet_instance.scale = CHARGED_BULLET_SCALE
-				bullet_instance.speed *= CHARGED_SPEED_MULTIPLIER
+				for offset : Vector2 in offsets :
+					var bullet_instance = bullet_scene.instantiate()
+					bullet_instance.damage *= CHARGED_DAMAGE_MULTIPLIER
+					bullet_instance.scale = CHARGED_BULLET_SCALE
+					bullet_instance.speed *= CHARGED_SPEED_MULTIPLIER
+					get_tree().current_scene.add_child(bullet_instance)
+					bullet_instance.global_position = self.get_node("cannon").global_position + offset
+					bullet_instance.rotation = dir.angle()
 			_ :
 				return
-		get_tree().current_scene.add_child(bullet_instance)
-		bullet_instance.global_position = self.get_node("cannon").global_position
-		bullet_instance.rotation = dir.angle()
 
 	else :
 		for offset : Vector2 in offsets :

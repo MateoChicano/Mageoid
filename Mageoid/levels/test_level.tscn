@@ -121,11 +121,10 @@ visible = false
 
 [node name="Node2D4" parent="." unique_id=1858806097 instance=ExtResource("5_e7anx")]
 position = Vector2(353, 419)
-ability = 9
+ability = 13
 
 [node name="Node2D5" parent="." unique_id=1078168512 instance=ExtResource("5_e7anx")]
-position = Vector2(353, 419)
-type = 2
-ability = 16
+position = Vector2(508, 418)
+ability = 9
 
 [editable path="player"]

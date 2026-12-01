@@ -25,5 +25,8 @@ func _on_hurtbox_entered(body : Area2D) -> void:
 	await get_tree().create_timer(0.05).timeout
 
 func die() -> void:
+	if is_dead :
+		return
+	is_dead = true
 	drop_pickups.call_deferred()
 	self.queue_free()
