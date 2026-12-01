@@ -1,9 +1,9 @@
 class_name Upgrade extends Node2D
 
-## Objet ramassable générique.
+## Objet ramassable generique.
 ##
-## Pour débloquer une capacité, laissez `type` sur ABILITY puis choisissez
-## simplement `ability` dans l'inspecteur. Le reste est géré par
+## Pour debloquer une capacite, laissez `type` sur ABILITY puis choisissez
+## simplement `ability` dans l'inspecteur. Le reste est gere par
 ## `UpgradeManager` (autoload).
 ##
 ## Les types HEALTH / WEAPON / BULLET restent disponibles pour les anciens
@@ -18,11 +18,11 @@ enum UpgradeType {
 
 @export var type : UpgradeType = UpgradeType.ABILITY
 
-## Capacité débloquée quand `type == ABILITY`.
+## Capacite debloquee quand `type == ABILITY`.
 @export var ability : PlayerAbilities.Ability = PlayerAbilities.Ability.MORPH_BALL
 
 ## Couleur d'accent. Laisser transparent/invisible pour utiliser la couleur
-## automatique de la capacité.
+## automatique de la capacite.
 @export var custom_color : Color = Color(0, 0, 0, 0)
 
 @onready var sprite : Sprite2D = get_node_or_null("Sprite2D")

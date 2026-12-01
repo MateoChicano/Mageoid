@@ -29,7 +29,7 @@ func _ready() -> void:
 	heads_up_display.set_health(health)
 
 
-## Raccourci lisible pour les tests de capacité.
+## Raccourci lisible pour les tests de capacite.
 func has_ability(ability: int) -> bool:
 	return UpgradeManager.has_ability(ability)
 
@@ -44,7 +44,7 @@ func get_jump_force() -> float:
 
 func _on_ability_unlocked(ability: int) -> void:
 	if heads_up_display and heads_up_display.has_method("show_message"):
-		heads_up_display.show_message("Capacité débloquée : %s" % PlayerAbilities.get_display_name(ability))
+		heads_up_display.show_message("Capacite debloquee : %s" % PlayerAbilities.get_display_name(ability))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

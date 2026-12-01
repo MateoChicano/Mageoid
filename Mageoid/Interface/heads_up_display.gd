@@ -22,7 +22,7 @@ func add_weapon(weapon_name : String) -> void :
 	$WeaponContainer.add_child(weapon_label)
 
 
-## Affiche un message temporaire (déblocage de capacité, info...).
+## Affiche un message temporaire (deblocage de capacite, info...).
 func show_message(text : String, duration : float = 2.5) -> void:
 	if _message_label == null:
 		_message_label = Label.new()

@@ -1,26 +1,26 @@
 class_name PlayerAbilities
 extends RefCounted
 
-## Catalogue central des capacités du joueur.
+## Catalogue central des capacites du joueur.
 ##
-## Les capacités de base sont toujours disponibles. Toutes les autres sont
-## débloquées par un noeud `Upgrade` (Items/Upgrades/upgrade.tscn).
+## Les capacites de base sont toujours disponibles. Toutes les autres sont
+## debloquees par un noeud `Upgrade` (Items/Upgrades/upgrade.tscn).
 ##
-## L'ordre de l'enum est important : il est utilisé par Godot pour sérialiser
-## la propriété exportée `ability` dans les scènes. Ajoutez les nouvelles
-## capacités à la fin pour ne pas invalider les scènes existantes.
+## L'ordre de l'enum est important : il est utilise par Godot pour serialiser
+## la propriete exportee `ability` dans les scenes. Ajoutez les nouvelles
+## capacites a la fin pour ne pas invalider les scenes existantes.
 
 enum Ability {
-	# --- Capacités de base (toujours débloquées) ---
+	# --- Capacites de base (toujours debloquees) ---
 	NORMAL_SHOT,       # Tir normal
 	WALL_JUMP,         # Saut mural
 	CROUCH,            # Accroupissement
-	AIM,               # Visée directionnelle
-	AIM_UP,            # Visée vers le haut
-	AIM_DIAGONAL,      # Visée en diagonale
-	AIM_FREE,          # Visée libre (souris / stick)
+	AIM,               # Visee directionnelle
+	AIM_UP,            # Visee vers le haut
+	AIM_DIAGONAL,      # Visee en diagonale
+	AIM_FREE,          # Visee libre (souris / stick)
 
-	# --- Capacités déblocables ---
+	# --- Capacites deblocables ---
 	MORPH_BALL,
 	BOMBS,
 	CHARGE_BEAM,
@@ -57,10 +57,10 @@ const DISPLAY_NAMES := {
 	Ability.NORMAL_SHOT: "Tir normal",
 	Ability.WALL_JUMP: "Saut mural",
 	Ability.CROUCH: "Accroupissement",
-	Ability.AIM: "Visée",
-	Ability.AIM_UP: "Visée vers le haut",
-	Ability.AIM_DIAGONAL: "Visée en diagonale",
-	Ability.AIM_FREE: "Visée libre",
+	Ability.AIM: "Visee",
+	Ability.AIM_UP: "Visee vers le haut",
+	Ability.AIM_DIAGONAL: "Visee en diagonale",
+	Ability.AIM_FREE: "Visee libre",
 	Ability.MORPH_BALL: "Morph Ball",
 	Ability.BOMBS: "Bombes",
 	Ability.CHARGE_BEAM: "Charge",
@@ -90,50 +90,50 @@ const DESCRIPTIONS := {
 	Ability.AIM: "Viser dans une direction.",
 	Ability.AIM_UP: "Viser vers le haut.",
 	Ability.AIM_DIAGONAL: "Viser en diagonale.",
-	Ability.AIM_FREE: "Viser librement au stick ou à la souris.",
-	Ability.MORPH_BALL: "Se transformer en bille et emprunter les passages étroits.",
+	Ability.AIM_FREE: "Viser librement au stick ou a la souris.",
+	Ability.MORPH_BALL: "Se transformer en bille et emprunter les passages etroits.",
 	Ability.BOMBS: "Poser des bombes en Morph Ball.",
 	Ability.CHARGE_BEAM: "Charger un tir puissant.",
 	Ability.MISSILES: "Tirer des missiles qui consomment des munitions.",
-	Ability.SUPER_MISSILES: "Tirer des missiles lourds très puissants.",
+	Ability.SUPER_MISSILES: "Tirer des missiles lourds tres puissants.",
 	Ability.ICE_BEAM: "Glacer les ennemis.",
-	Ability.SPAZER: "Tirer trois projectiles en éventail.",
-	Ability.PLASMA_BEAM: "Tir traversant et très puissant.",
+	Ability.SPAZER: "Tirer trois projectiles en eventail.",
+	Ability.PLASMA_BEAM: "Tir traversant et tres puissant.",
 	Ability.WAVE_BEAM: "Tir qui traverse les murs.",
-	Ability.LIGHTNING_BEAM: "Tir électrique pouvant traverser les ennemis.",
+	Ability.LIGHTNING_BEAM: "Tir electrique pouvant traverser les ennemis.",
 	Ability.HIGH_JUMP: "Saut plus haut.",
 	Ability.SPRING_BALL: "Sauter depuis la Morph Ball.",
 	Ability.SCREW_ATTACK: "Saut destructeur.",
-	Ability.SPACE_JUMP: "Saut supplémentaire en l'air.",
+	Ability.SPACE_JUMP: "Saut supplementaire en l'air.",
 	Ability.SPEED_BOOSTER: "Courir assez vite pour briser les obstacles.",
-	Ability.VARIA_SUIT: "Résister à la chaleur et réduire les dégâts.",
-	Ability.GRAVITY_SUIT: "Se déplacer normalement dans l'eau et la lave.",
+	Ability.VARIA_SUIT: "Resister a la chaleur et reduire les degats.",
+	Ability.GRAVITY_SUIT: "Se deplacer normalement dans l'eau et la lave.",
 	Ability.GRAPPLE_BEAM: "S'accrocher et se balancer aux ancres.",
-	Ability.XRAY_SCOPE: "Révéler les passages invisibles.",
-	Ability.POWER_BOMB: "Détruire les blocs les plus solides.",
+	Ability.XRAY_SCOPE: "Reveler les passages invisibles.",
+	Ability.POWER_BOMB: "Detruire les blocs les plus solides.",
 }
 
 const GROUP_LABELS := {
 	"base": "Base",
-	"movement": "Déplacement",
+	"movement": "Deplacement",
 	"beam": "Tir",
 	"suit": "Combinaison",
 	"utility": "Utilitaire",
 }
 
-## Retourne le nom lisible d'une capacité.
+## Retourne le nom lisible d'une capacite.
 static func get_display_name(ability: int) -> String:
-	return DISPLAY_NAMES.get(ability, "Capacité inconnue")
+	return DISPLAY_NAMES.get(ability, "Capacite inconnue")
 
-## Retourne la description courte d'une capacité.
+## Retourne la description courte d'une capacite.
 static func get_description(ability: int) -> String:
 	return DESCRIPTIONS.get(ability, "")
 
-## Indique si une capacité fait partie du kit de départ.
+## Indique si une capacite fait partie du kit de depart.
 static func is_base(ability: int) -> bool:
 	return BASE_ABILITIES.has(ability)
 
-## Groupe logique utilisé pour l'affichage (icônes, menus, filtres).
+## Groupe logique utilise pour l'affichage (icônes, menus, filtres).
 static func get_group(ability: int) -> String:
 	if ability in [Ability.WALL_JUMP, Ability.HIGH_JUMP, Ability.SPRING_BALL,
 			Ability.SPACE_JUMP, Ability.SCREW_ATTACK, Ability.SPEED_BOOSTER,
@@ -149,7 +149,7 @@ static func get_group(ability: int) -> String:
 		return "base"
 	return "utility"
 
-## Retourne le libellé du groupe d'une capacité.
+## Retourne le libelle du groupe d'une capacite.
 static func get_group_label(ability: int) -> String:
 	return GROUP_LABELS.get(get_group(ability), "Autre")
 
@@ -167,10 +167,10 @@ static func get_color(ability: int) -> Color:
 		_:
 			return Color(0.75, 0.6, 1.0)
 
-## Clé stable (nom de l'enum) pour les sauvegardes.
+## Cle stable (nom de l'enum) pour les sauvegardes.
 static func get_key(ability: int) -> String:
 	return String(Ability.find_key(ability))
 
-## Convertit une clé de sauvegarde en capacité (-1 si inconnue).
+## Convertit une cle de sauvegarde en capacite (-1 si inconnue).
 static func from_key(key: String) -> int:
 	return int(Ability.get(key, -1))

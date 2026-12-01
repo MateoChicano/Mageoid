@@ -1,10 +1,10 @@
 extends Node
 
-## Gestionnaire global des capacités du joueur (autoload `UpgradeManager`).
+## Gestionnaire global des capacites du joueur (autoload `UpgradeManager`).
 ##
-## Il stocke l'état des déblocages, expose une API simple et émet des signaux
-## quand une capacité est obtenue. Les noeuds `Upgrade` (upgrade.tscn) n'ont
-## qu'à appeler `UpgradeManager.unlock(ability)`.
+## Il stocke l'etat des deblocages, expose une API simple et emet des signaux
+## quand une capacite est obtenue. Les noeuds `Upgrade` (upgrade.tscn) n'ont
+## qu'a appeler `UpgradeManager.unlock(ability)`.
 ##
 ## Exemple :
 ##     if UpgradeManager.has_ability(PlayerAbilities.Ability.GRAPPLE_BEAM):
@@ -16,14 +16,14 @@ signal abilities_changed
 
 const SAVE_PATH := "user://abilities.cfg"
 
-## Passe cette constante à `true` pour tester toutes les capacités dès le départ.
+## Passe cette constante a `true` pour tester toutes les capacites des le depart.
 const DEBUG_UNLOCK_ALL := false
 
 var _unlocked: Dictionary = {}
 var _base: Dictionary = {}
 
-## Active la sauvegarde automatique à chaque déblocage.
-## Désactivé par défaut pour ne pas garder d'état entre les sessions de test.
+## Active la sauvegarde automatique a chaque deblocage.
+## Desactive par defaut pour ne pas garder d'etat entre les sessions de test.
 var auto_save := false
 var save_path := SAVE_PATH
 
@@ -34,7 +34,7 @@ func _ready() -> void:
 		unlock_all()
 
 
-## Remet le joueur dans son état de départ (sans perdre les capacités de base).
+## Remet le joueur dans son etat de depart (sans perdre les capacites de base).
 func reset_to_defaults() -> void:
 	_unlocked.clear()
 	_base.clear()
@@ -44,15 +44,15 @@ func reset_to_defaults() -> void:
 	abilities_changed.emit()
 
 
-## Indique si une capacité est actuellement débloquée.
+## Indique si une capacite est actuellement debloquee.
 func has_ability(ability: int) -> bool:
 	return _unlocked.get(ability, false) == true
 
 
-## Débloque une capacité. Retourne `true` si elle vient d'être obtenue.
+## Debloque une capacite. Retourne `true` si elle vient d'etre obtenue.
 func unlock(ability: int) -> bool:
 	if not PlayerAbilities.Ability.values().has(ability):
-		push_warning("Capacité inconnue : %d" % ability)
+		push_warning("Capacite inconnue : %d" % ability)
 		return false
 	if has_ability(ability):
 		return false
@@ -64,7 +64,7 @@ func unlock(ability: int) -> bool:
 	return true
 
 
-## Débloque toutes les capacités (debug / new game +).
+## Debloque toutes les capacites (debug / new game +).
 func unlock_all() -> void:
 	var changed := false
 	for ability in PlayerAbilities.Ability.values():
@@ -78,10 +78,10 @@ func unlock_all() -> void:
 			save_to_file()
 
 
-## Retire une capacité. Les capacités de base ne peuvent pas être retirées.
+## Retire une capacite. Les capacites de base ne peuvent pas etre retirees.
 func lock(ability: int) -> bool:
 	if is_base_ability(ability):
-		push_warning("Impossible de retirer la capacité de base : %s" % PlayerAbilities.get_display_name(ability))
+		push_warning("Impossible de retirer la capacite de base : %s" % PlayerAbilities.get_display_name(ability))
 		return false
 	if not _unlocked.erase(ability):
 		return false
@@ -92,12 +92,12 @@ func lock(ability: int) -> bool:
 	return true
 
 
-## Indique si une capacité fait partie du kit de départ.
+## Indique si une capacite fait partie du kit de depart.
 func is_base_ability(ability: int) -> bool:
 	return _base.get(ability, false) == true
 
 
-## Liste triée des capacités débloquées.
+## Liste triee des capacites debloquees.
 func get_unlocked_abilities() -> Array:
 	var result := []
 	for ability in _unlocked:
@@ -107,7 +107,7 @@ func get_unlocked_abilities() -> Array:
 	return result
 
 
-## Liste triée des capacités encore à trouver.
+## Liste triee des capacites encore a trouver.
 func get_locked_abilities() -> Array:
 	var result := []
 	for ability in PlayerAbilities.Ability.values():
@@ -116,12 +116,12 @@ func get_locked_abilities() -> Array:
 	return result
 
 
-## Nombre de capacités débloquées.
+## Nombre de capacites debloquees.
 func get_unlocked_count() -> int:
 	return get_unlocked_abilities().size()
 
 
-## Nombre total de capacités connues.
+## Nombre total de capacites connues.
 func get_total_count() -> int:
 	return PlayerAbilities.Ability.size()
 
@@ -131,7 +131,7 @@ func get_ability_name(ability: int) -> String:
 	return PlayerAbilities.get_display_name(ability)
 
 
-## Sauvegarde l'état courant dans un fichier de configuration.
+## Sauvegarde l'etat courant dans un fichier de configuration.
 func save_to_file(path: String = "") -> Error:
 	var target := path if path != "" else save_path
 	var config := ConfigFile.new()
@@ -142,7 +142,7 @@ func save_to_file(path: String = "") -> Error:
 	return config.save(target)
 
 
-## Charge un état sauvegardé. Retourne `OK` en cas de succès.
+## Charge un etat sauvegarde. Retourne `OK` en cas de succes.
 func load_from_file(path: String = "") -> Error:
 	var target := path if path != "" else save_path
 	var config := ConfigFile.new()
@@ -160,10 +160,10 @@ func load_from_file(path: String = "") -> Error:
 	return OK
 
 
-## Résumé lisible de l'état (utile pour un écran debug).
+## Resume lisible de l'etat (utile pour un ecran debug).
 func get_debug_summary() -> String:
 	var lines := PackedStringArray()
-	lines.append("Capacités : %d / %d" % [get_unlocked_count(), get_total_count()])
+	lines.append("Capacites : %d / %d" % [get_unlocked_count(), get_total_count()])
 	for ability in get_unlocked_abilities():
 		lines.append("  [x] %s" % PlayerAbilities.get_display_name(ability))
 	for ability in get_locked_abilities():

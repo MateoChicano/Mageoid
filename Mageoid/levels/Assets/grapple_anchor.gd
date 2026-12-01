@@ -25,4 +25,3 @@ func _on_hook_detector_body_exited(body: Node2D) -> void:
 
 		player = null
 		rope.set_point_position(1, Vector2.ZERO)
-

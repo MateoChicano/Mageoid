@@ -21,8 +21,14 @@ enum Bullets {
 
 var bullet_scene : PackedScene
 
-const CHARGED_BULET_SCENE : PackedScene = preload("res://Entities/player/bullets/charge_bullet.tscn")
 const BOMB_SCENE : PackedScene = preload("res://Entities/player/bullets/bomb.tscn")
+
+## Multiplicateur de degats applique au tir charge.
+const CHARGED_DAMAGE_MULTIPLIER : int = 5
+## echelle du tir charge (le projectile charge est plus gros que le normal).
+const CHARGED_BULLET_SCALE : Vector2 = Vector2(3, 3)
+## Reduit la vitesse du tir charge
+const CHARGED_SPEED_MULTIPLIER : float =  0.4
 var missile_scene : PackedScene = load("res://Entities/player/bullets/missile.tscn")
 
 var current_bullet : String
@@ -68,7 +74,7 @@ func _on_ability_unlocked(_ability: int) -> void:
 	_refresh_weapons()
 
 
-## Reconstruit la liste des armes spéciales à partir des capacités débloquées.
+## Reconstruit la liste des armes speciales a partir des capacites debloquees.
 func _refresh_weapons() -> void:
 	if _has_ability(PlayerAbilities.Ability.MISSILES) and not available_weapons.has("Missile"):
 		_add_weapon("Missile")
@@ -192,13 +198,16 @@ func shoot(dir : Vector2, modifier : String = "") -> void :
 			"missile" :
 				bullet_instance = missile_scene.instantiate()
 			"charge" :
-				bullet_instance = CHARGED_BULET_SCENE.instantiate()
-				bullet_instance.scale = Vector2(2, 2)
+				bullet_instance = bullet_scene.instantiate()
+				bullet_instance.damage *= CHARGED_DAMAGE_MULTIPLIER
+				bullet_instance.scale = CHARGED_BULLET_SCALE
+				bullet_instance.speed *= CHARGED_SPEED_MULTIPLIER
 			_ :
 				return
 		get_tree().current_scene.add_child(bullet_instance)
-		bullet_instance.transform = self.get_node("cannon").global_transform
+		bullet_instance.global_position = self.get_node("cannon").global_position
 		bullet_instance.rotation = dir.angle()
+
 	else :
 		for offset : Vector2 in offsets :
 			var bullet_instance = bullet_scene.instantiate()
