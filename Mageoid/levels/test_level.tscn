@@ -117,10 +117,11 @@ position = Vector2(39, 267)
 [node name="PauseMenu" parent="." unique_id=1389406622 instance=ExtResource("5_pause")]
 visible = false
 
-[node name="lightning" parent="." unique_id=1858806097 instance=ExtResource("5_e7anx")]
-position = Vector2(172, 442)
-ability = 9
-
 [node name="gamboo" parent="." unique_id=1099810640 instance=ExtResource("4_o6mel")]
+
+[node name="Node2D4" parent="." unique_id=1858806097 instance=ExtResource("5_e7anx")]
+position = Vector2(353, 419)
+type = 2
+ability = 16
 
 [editable path="player"]

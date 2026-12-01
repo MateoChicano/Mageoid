@@ -12,9 +12,9 @@ func _physics_process(_delta: float) -> void:
 		rope.set_point_position(1, rope.to_local(player.global_position))
 
 func _on_hook_detector_body_entered(body: Node2D) -> void:
-	if body is Player:
+	if body is Player :
 			player = body
-			if not player.is_grappled:
+			if not player.is_grappled and player.has_ability(PlayerAbilities.Ability.GRAPPLE_BEAM):
 				player.grapple_point = self
 				rope.set_point_position(1, rope.to_local(player.global_position))
 

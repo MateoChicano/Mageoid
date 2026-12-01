@@ -67,7 +67,8 @@ func _on_upgrade_area_entered(area: Area2D) -> void:
 		UpgradeType.WEAPON:
 			var chandgun = cplayer.get_node_or_null("handgun")
 			if chandgun:
-				var weapon_name : String = name.capitalize()
+				var weapon_name : String = UpgradeManager.get_ability_name(self.ability)
+				print(weapon_name)
 				if not chandgun.available_weapons.has(weapon_name):
 					chandgun.available_weapons.append(weapon_name)
 					cplayer.heads_up_display.add_weapon(weapon_name)
@@ -79,8 +80,9 @@ func _on_upgrade_area_entered(area: Area2D) -> void:
 
 		UpgradeType.BULLET:
 			var chandgun = cplayer.get_node_or_null("handgun")
+			var bullet_name : String = UpgradeManager.get_ability_name(self.ability).to_snake_case()
 			if chandgun:
-				chandgun.set_bullet(name)
+				chandgun.set_bullet(bullet_name)
 
 		UpgradeType.ABILITY:
 			UpgradeManager.unlock(ability)
