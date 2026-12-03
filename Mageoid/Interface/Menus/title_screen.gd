@@ -17,6 +17,7 @@ func _on_play_pressed() -> void:
 
 func _on_options_pressed() -> void:
 	options_panel.visible = true
+	back_button.grab_focus()
 
 
 func _on_quit_pressed() -> void:
@@ -25,3 +26,4 @@ func _on_quit_pressed() -> void:
 
 func _on_back_pressed() -> void:
 	options_panel.visible = false
+	options_button.grab_focus()

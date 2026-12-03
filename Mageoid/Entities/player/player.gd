@@ -24,6 +24,7 @@ const invincibility_time: float = 2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	add_to_group(&"player")
 	if not UpgradeManager.ability_unlocked.is_connected(_on_ability_unlocked):
 		UpgradeManager.ability_unlocked.connect(_on_ability_unlocked)
 	heads_up_display.set_health(health)

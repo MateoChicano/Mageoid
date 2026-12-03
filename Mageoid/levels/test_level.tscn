@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://bvqumbie6tnrl" path="res://levels/Assets/grapple_anchor.tscn" id="4_w7r7j"]
 [ext_resource type="PackedScene" uid="uid://1hc7t32puenj" path="res://Items/Upgrades/upgrade.tscn" id="5_e7anx"]
 [ext_resource type="PackedScene" path="res://Interface/Menus/PauseMenu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" path="res://levels/Assets/level_transition.tscn" id="6_trans"]
+[ext_resource type="PackedScene" path="res://levels/Assets/level_spawn.tscn" id="7_spawn"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_sjb42"]
 
@@ -126,5 +128,19 @@ ability = 13
 [node name="Node2D5" parent="." unique_id=1078168512 instance=ExtResource("5_e7anx")]
 position = Vector2(508, 418)
 ability = 9
+
+[node name="SpawnStart" parent="." instance=ExtResource("7_spawn")]
+position = Vector2(210, 361)
+spawn_id = &"start"
+is_default = true
+
+[node name="SpawnFromChambre" parent="." instance=ExtResource("7_spawn")]
+position = Vector2(770, 450)
+spawn_id = &"from_chambre"
+
+[node name="LevelTransition" parent="." instance=ExtResource("6_trans")]
+position = Vector2(850, 453)
+target_scene = "res://levels/Chambre_eveil.tscn"
+target_spawn = &"from_test"
 
 [editable path="player"]

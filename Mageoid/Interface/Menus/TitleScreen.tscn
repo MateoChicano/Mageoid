@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://qkukdju5xh16"]
 
 [ext_resource type="Script" uid="uid://ifq7jnwpicrc" path="res://Interface/Menus/title_screen.gd" id="1_0awpt"]
+[ext_resource type="Script" path="res://Interface/Menus/display_options.gd" id="2_display"]
 
 [sub_resource type="Theme" id="Theme_0awpt"]
 
@@ -67,10 +68,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -180.0
-offset_top = -120.0
-offset_right = 180.0
-offset_bottom = 120.0
+offset_left = -260.0
+offset_top = -300.0
+offset_right = 260.0
+offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_0awpt")
@@ -88,7 +89,6 @@ offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 12
-alignment = 1
 
 [node name="OptionsTitle" type="Label" parent="OptionsPanel/VBoxContainer" unique_id=1585973203]
 layout_mode = 2
@@ -96,11 +96,11 @@ theme_override_font_sizes/font_size = 28
 text = "Options"
 horizontal_alignment = 1
 
-[node name="OptionsInfo" type="Label" parent="OptionsPanel/VBoxContainer" unique_id=799111152]
+[node name="DisplaySettings" type="VBoxContainer" parent="OptionsPanel/VBoxContainer"]
 layout_mode = 2
-text = "No options available yet."
-horizontal_alignment = 1
-autowrap_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+script = ExtResource("2_display")
 
 [node name="BackButton" type="Button" parent="OptionsPanel/VBoxContainer" unique_id=189058953]
 layout_mode = 2
