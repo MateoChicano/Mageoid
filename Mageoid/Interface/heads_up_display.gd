@@ -3,7 +3,7 @@ extends Control
 var _message_label : Label = null
 
 func set_health(health : int) -> void:
-	$HUDContainer/HealthLabel.text = str(health)
+	$HUDContainer/HealthManager/HealthBook/HealthLabel.text = str(health)
 
 func set_ammo(ammo : int) -> void:
 	$HUDContainer/AmmoLabel.text = str(ammo)

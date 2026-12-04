@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://csa7vh4snrxoa"]
 
 [ext_resource type="Script" uid="uid://dsmrnnaab6j5h" path="res://Interface/heads_up_display.gd" id="1_b8ohw"]
+[ext_resource type="Texture2D" uid="uid://0se0vp047rgj" path="res://Interface/health_book_container.png" id="2_0avrc"]
 
 [sub_resource type="Theme" id="Theme_hud"]
 default_font_size = 48
@@ -15,17 +16,24 @@ grow_vertical = 2
 theme = SubResource("Theme_hud")
 script = ExtResource("1_b8ohw")
 
-[node name="HUDContainer" type="HBoxContainer" parent="." unique_id=1180254771]
+[node name="HUDContainer" type="VBoxContainer" parent="." unique_id=2015204033]
 layout_mode = 1
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 328.0
-offset_bottom = 80.0
-alignment = 0
+offset_bottom = 286.0
 theme_override_constants/separation = 72
 
-[node name="HealthLabel" type="Label" parent="HUDContainer" unique_id=2054499488]
+[node name="HealthManager" type="HBoxContainer" parent="HUDContainer" unique_id=1223536803]
+custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
+
+[node name="ContainerManager" type="VBoxContainer" parent="HUDContainer/HealthManager" unique_id=1410030129]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HUDContainer/HealthManager/ContainerManager" unique_id=1362643353]
+layout_mode = 2
+texture = ExtResource("2_0avrc")
 
 [node name="AmmoLabel" type="Label" parent="HUDContainer" unique_id=140006778]
 layout_mode = 2

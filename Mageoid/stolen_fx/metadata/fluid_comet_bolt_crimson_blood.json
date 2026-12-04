@@ -1,0 +1,106 @@
+{
+  "id": "fluid_comet_bolt_crimson_blood",
+  "name": "Fluid Comet Projectile \u2014 Crimson Ruby Variant",
+  "geometry_school": "solar_pyro",
+  "palette_id": "crimson_blood",
+  "archetype": "projectile_bolt",
+  "perspective": "2d_side_view_combat",
+  "fps": 24,
+  "loop": true,
+  "pivot": [
+    0.8,
+    0.5
+  ],
+  "frame_width": 256,
+  "frame_height": 128,
+  "frame_count": 12,
+  "spritesheet": "spritesheets/color_variants/fluid_comet_bolt_crimson_blood_sheet.png",
+  "sheet_width": 3072,
+  "sheet_height": 128,
+  "frames": [
+    {
+      "frame": 0,
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 128
+    },
+    {
+      "frame": 1,
+      "x": 256,
+      "y": 0,
+      "w": 256,
+      "h": 128
+    },
+    {
+      "frame": 2,
+      "x": 512,
+      "y": 0,
+      "w": 256,
+      "h": 128
+    },
+    {
+      "frame": 3,
+      "x": 768,
+      "y": 0,
+      "w": 256,
+      "h": 128
+    },
+    {
+      "frame": 4,
+      "x": 1024,
+      "y": 0,
+      "w": 256,
+      "h": 128
+    },
+    {
+      "frame": 5,
+      "x": 1280,
+      "y": 0,
+      "w": 256,
+      "h": 128
+    },
+    {
+      "frame": 6,
+      "x": 1536,
+      "y": 0,
+      "w": 256,
+      "h": 128
+    },
+    {
+      "frame": 7,
+      "x": 1792,
+      "y": 0,
+      "w": 256,
+      "h": 128
+    },
+    {
+      "frame": 8,
+      "x": 2048,
+      "y": 0,
+      "w": 256,
+      "h": 128
+    },
+    {
+      "frame": 9,
+      "x": 2304,
+      "y": 0,
+      "w": 256,
+      "h": 128
+    },
+    {
+      "frame": 10,
+      "x": 2560,
+      "y": 0,
+      "w": 256,
+      "h": 128
+    },
+    {
+      "frame": 11,
+      "x": 2816,
+      "y": 0,
+      "w": 256,
+      "h": 128
+    }
+  ]
+}

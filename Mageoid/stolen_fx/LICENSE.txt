@@ -1,0 +1,4 @@
+Commercial & Indie Game License (CC-BY 4.0 / Royalty-Free in Compiled Games)
+100% Deterministic Procedural Vector-Cel 2D Synthesis — Zero Generative AI (`no-ai`).
+Permitted in unlimited commercial & free games (Unity, Godot, Unreal, GameMaker).
+Redistribution of raw asset pack as a standalone pack is prohibited.
