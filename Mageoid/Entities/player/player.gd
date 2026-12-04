@@ -7,7 +7,7 @@ class_name Player extends Entity
 @onready var body_sprite: Sprite2D = $Sprite2D
 @onready var idle_timer: Timer = $Timers/idle_timer
 @onready var walljump_timer: Timer = $Timers/walljump_timer
-@onready var heads_up_display: Control = $HeadsUpDisplay
+@onready var heads_up_display: Control = $HUDLayer/HeadsUpDisplay
 
 
 var max_health: int = 100

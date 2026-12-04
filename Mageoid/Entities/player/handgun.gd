@@ -13,7 +13,7 @@ enum Bullets {
 @onready var player : Player = self.get_parent()
 @onready var idle_timer : Timer = player.get_node("Timers/idle_timer")
 @onready var charge_timer : Timer = player.get_node("Timers/charge_timer")
-@onready var heads_up_display : Control = player.get_node("HeadsUpDisplay")
+@onready var heads_up_display : Control = player.get_node("HUDLayer/HeadsUpDisplay")
 
 @onready var sprite : Sprite2D = $Sprite2D
 @onready var handgun_pos : float = self.position.x

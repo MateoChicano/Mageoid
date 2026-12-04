@@ -3,13 +3,13 @@ extends Control
 var _message_label : Label = null
 
 func set_health(health : int) -> void:
-	$HealthLabel.text = str(health)
+	$HUDContainer/HealthLabel.text = str(health)
 
 func set_ammo(ammo : int) -> void:
-	$AmmoLabel.text = str(ammo)
+	$HUDContainer/AmmoLabel.text = str(ammo)
 
 func set_weapon(weapon_name : String) -> void:
-	for weapon in $WeaponContainer.get_children() :
+	for weapon in $HUDContainer/WeaponContainer.get_children() :
 		if weapon.text == weapon_name :
 			weapon.modulate = Color.GREEN
 		else :
@@ -19,14 +19,19 @@ func set_weapon(weapon_name : String) -> void:
 func add_weapon(weapon_name : String) -> void :
 	var weapon_label : Label = Label.new()
 	weapon_label.text = weapon_name
-	$WeaponContainer.add_child(weapon_label)
+	$HUDContainer/WeaponContainer.add_child(weapon_label)
 
 
 ## Affiche un message temporaire (deblocage de capacite, info...).
 func show_message(text : String, duration : float = 2.5) -> void:
 	if _message_label == null:
 		_message_label = Label.new()
-		_message_label.position = Vector2(0, 56)
+		_message_label.anchor_left = 0.0
+		_message_label.anchor_right = 1.0
+		_message_label.offset_left = 8.0
+		_message_label.offset_top = 88.0
+		_message_label.offset_bottom = 160.0
+		_message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_message_label.add_theme_color_override("font_color", Color(1, 0.88, 0.35))
 		add_child(_message_label)
 	_message_label.text = text

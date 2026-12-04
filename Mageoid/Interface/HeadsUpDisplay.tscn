@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dsmrnnaab6j5h" path="res://Interface/heads_up_display.gd" id="1_b8ohw"]
 
+[sub_resource type="Theme" id="Theme_hud"]
+default_font_size = 48
+
 [node name="Hud" type="Control" unique_id=108865745]
 layout_mode = 3
 anchors_preset = 15
@@ -9,21 +12,24 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_hud")
 script = ExtResource("1_b8ohw")
 
-[node name="HealthLabel" type="Label" parent="." unique_id=2054499488]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="HUDContainer" type="HBoxContainer" parent="." unique_id=1180254771]
+layout_mode = 1
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 328.0
+offset_bottom = 80.0
+alignment = 0
+theme_override_constants/separation = 72
 
-[node name="AmmoLabel" type="Label" parent="." unique_id=140006778]
-layout_mode = 0
-offset_left = 122.0
-offset_right = 162.0
-offset_bottom = 23.0
+[node name="HealthLabel" type="Label" parent="HUDContainer" unique_id=2054499488]
+layout_mode = 2
 
-[node name="WeaponContainer" type="HBoxContainer" parent="." unique_id=1002296573]
-layout_mode = 0
-offset_left = 193.0
-offset_right = 233.0
-offset_bottom = 40.0
+[node name="AmmoLabel" type="Label" parent="HUDContainer" unique_id=140006778]
+layout_mode = 2
+
+[node name="WeaponContainer" type="HBoxContainer" parent="HUDContainer" unique_id=1002296573]
+layout_mode = 2
+theme_override_constants/separation = 24
