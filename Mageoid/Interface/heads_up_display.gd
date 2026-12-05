@@ -3,10 +3,10 @@ extends Control
 var _message_label : Label = null
 
 func set_health(health : int) -> void:
-	$HUDContainer/HealthManager/HealthBook/HealthLabel.text = str(health)
+	$HUDContainer/Bars/HealthBar.value = health
 
 func set_ammo(ammo : int) -> void:
-	$HUDContainer/AmmoLabel.text = str(ammo)
+	$HUDContainer/Bars/AmmoBar.value = ammo
 
 func set_weapon(weapon_name : String) -> void:
 	for weapon in $HUDContainer/WeaponContainer.get_children() :

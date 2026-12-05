@@ -127,18 +127,17 @@ ability = 13
 
 [node name="Node2D5" parent="." unique_id=1078168512 instance=ExtResource("5_e7anx")]
 position = Vector2(508, 418)
-ability = 9
+ability = 10
 
-[node name="SpawnStart" parent="." instance=ExtResource("7_spawn")]
+[node name="SpawnStart" parent="." unique_id=1280208430 instance=ExtResource("7_spawn")]
 position = Vector2(210, 361)
-spawn_id = &"start"
 is_default = true
 
-[node name="SpawnFromChambre" parent="." instance=ExtResource("7_spawn")]
+[node name="SpawnFromChambre" parent="." unique_id=942528006 instance=ExtResource("7_spawn")]
 position = Vector2(770, 450)
 spawn_id = &"from_chambre"
 
-[node name="LevelTransition" parent="." instance=ExtResource("6_trans")]
+[node name="LevelTransition" parent="." unique_id=210646929 instance=ExtResource("6_trans")]
 position = Vector2(850, 453)
 target_scene = "res://levels/Chambre_eveil.tscn"
 target_spawn = &"from_test"

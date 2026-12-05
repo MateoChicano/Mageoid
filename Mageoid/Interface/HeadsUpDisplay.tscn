@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://csa7vh4snrxoa"]
 
 [ext_resource type="Script" uid="uid://dsmrnnaab6j5h" path="res://Interface/heads_up_display.gd" id="1_b8ohw"]
-[ext_resource type="Texture2D" uid="uid://0se0vp047rgj" path="res://Interface/health_book_container.png" id="2_0avrc"]
+[ext_resource type="Texture2D" uid="uid://bnvl8g38df3ob" path="res://Interface/health_bar.png" id="2_gklix"]
+[ext_resource type="Texture2D" uid="uid://bqqfmcoxyk3ya" path="res://Interface/health_fill.png" id="3_5a20g"]
+[ext_resource type="Texture2D" uid="uid://ds5w3sprhcqse" path="res://Interface/mana_fill.png" id="4_5a20g"]
 
 [sub_resource type="Theme" id="Theme_hud"]
 default_font_size = 48
@@ -16,27 +18,28 @@ grow_vertical = 2
 theme = SubResource("Theme_hud")
 script = ExtResource("1_b8ohw")
 
-[node name="HUDContainer" type="VBoxContainer" parent="." unique_id=2015204033]
+[node name="HUDContainer" type="HBoxContainer" parent="." unique_id=1684566047]
 layout_mode = 1
 offset_left = 8.0
 offset_top = 8.0
-offset_right = 328.0
-offset_bottom = 286.0
+offset_right = 1104.0
+offset_bottom = 334.0
 theme_override_constants/separation = 72
 
-[node name="HealthManager" type="HBoxContainer" parent="HUDContainer" unique_id=1223536803]
-custom_minimum_size = Vector2(10, 10)
+[node name="Bars" type="VBoxContainer" parent="HUDContainer" unique_id=1055688342]
 layout_mode = 2
 
-[node name="ContainerManager" type="VBoxContainer" parent="HUDContainer/HealthManager" unique_id=1410030129]
+[node name="HealthBar" type="TextureProgressBar" parent="HUDContainer/Bars" unique_id=1203621487]
 layout_mode = 2
+value = 45.0
+texture_over = ExtResource("2_gklix")
+texture_progress = ExtResource("3_5a20g")
 
-[node name="TextureRect" type="TextureRect" parent="HUDContainer/HealthManager/ContainerManager" unique_id=1362643353]
+[node name="AmmoBar" type="TextureProgressBar" parent="HUDContainer/Bars" unique_id=1983135957]
 layout_mode = 2
-texture = ExtResource("2_0avrc")
-
-[node name="AmmoLabel" type="Label" parent="HUDContainer" unique_id=140006778]
-layout_mode = 2
+value = 26.0
+texture_over = ExtResource("2_gklix")
+texture_progress = ExtResource("4_5a20g")
 
 [node name="WeaponContainer" type="HBoxContainer" parent="HUDContainer" unique_id=1002296573]
 layout_mode = 2
