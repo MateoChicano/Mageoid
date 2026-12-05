@@ -605,3 +605,4 @@ one_shot = true
 
 [connection signal="body_entered" from="hurtbox" to="." method="hurt_box_entered"]
 [connection signal="timeout" from="Timers/idle_timer" to="." method="_on_idle_timer_timeout"]
+[connection signal="timeout" from="Timers/walljump_timer" to="." method="_on_walljump_timer_timeout"]

@@ -2,9 +2,12 @@ class_name Player extends Entity
 
 @export var speed: int = 300
 @export var jumpforce: int = 700
+@export var coyote_time: float = 0.12
+@export var invincibility_time: float = 2.0
 
 @onready var handgun: Node2D = $handgun
 @onready var body_sprite: Sprite2D = $Sprite2D
+@onready var hurtbox: Area2D = $hurtbox
 @onready var idle_timer: Timer = $Timers/idle_timer
 @onready var walljump_timer: Timer = $Timers/walljump_timer
 @onready var heads_up_display: Control = $HUDLayer/HeadsUpDisplay
@@ -18,9 +21,11 @@ var can_jump: bool = true
 var is_crouched: bool = false
 var is_morph: bool = false
 var is_grappled: bool = false
+var is_invincible: bool = false
+var invincibility_timer: float = 0.0
+var coyote_timer: float = 0.0
 
 const knockback_force: int = 1000
-const invincibility_time: float = 2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -50,6 +55,9 @@ func _on_ability_unlocked(ability: int) -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
+	_update_coyote_time(delta)
+	_update_invincibility(delta)
+
 	if !self.is_on_floor():
 		self.velocity.y += self.GRAVITY * delta
 
@@ -59,6 +67,51 @@ func _physics_process(delta: float) -> void:
 
 	if is_grappled and is_instance_valid(grapple_point):
 		grapple(delta)
+
+
+func _update_coyote_time(delta: float) -> void:
+	if is_on_floor() and not is_grappled:
+		coyote_timer = coyote_time
+	else:
+		coyote_timer = maxf(coyote_timer - delta, 0.0)
+
+
+func _update_invincibility(delta: float) -> void:
+	if not is_invincible:
+		return
+	invincibility_timer = maxf(invincibility_timer - delta, 0.0)
+	if invincibility_timer > 0.0:
+		if body_sprite:
+			body_sprite.modulate.a = 0.35 if int(invincibility_timer / 0.1) % 2 == 0 else 1.0
+		return
+	is_invincible = false
+	if body_sprite:
+		body_sprite.modulate.a = 1.0
+	_check_hurtbox_overlap()
+
+
+func _start_invincibility() -> void:
+	if invincibility_time <= 0.0:
+		return
+	is_invincible = true
+	invincibility_timer = invincibility_time
+
+
+func _check_hurtbox_overlap() -> void:
+	if hurtbox == null or is_dead or is_queued_for_deletion():
+		return
+	for body in hurtbox.get_overlapping_bodies():
+		hurt_box_entered(body)
+		if is_invincible or is_dead or is_queued_for_deletion():
+			break
+
+
+func take_damage(amt_taken: int) -> void:
+	if is_invincible or is_dead or is_queued_for_deletion():
+		return
+	super.take_damage(amt_taken)
+	if not is_dead and not is_queued_for_deletion():
+		_start_invincibility()
 
 func get_facing() -> Vector2:
 	return facing
@@ -118,11 +171,13 @@ func get_input() -> void:
 	if (Input.is_action_just_pressed("jump")):
 		is_crouched = false
 		var jump_force := get_jump_force()
-		if self.is_on_floor():
+		if self.is_on_floor() or coyote_timer > 0.0:
 			self.velocity.y = - jump_force
+			coyote_timer = 0.0
 		elif self.is_on_wall() and has_ability(PlayerAbilities.Ability.WALL_JUMP):
 			walljump_timer.start()
 			can_move = false
+			coyote_timer = 0.0
 			self.velocity.y = - jump_force
 			if facing == Vector2.LEFT:
 				self.velocity.x += jump_force / 2.
@@ -143,6 +198,7 @@ func get_input() -> void:
 		
 	if Input.is_action_just_pressed("grappling") and grapple_point and has_ability(PlayerAbilities.Ability.GRAPPLE_BEAM):
 		is_grappled = true
+		coyote_timer = 0.0
 		
 	if Input.is_action_just_released("grappling") and is_grappled:
 		is_grappled = false
@@ -176,6 +232,10 @@ func get_input() -> void:
 	
 
 func hurt_box_entered(body: Node2D) -> void:
+	if is_invincible or is_dead or is_queued_for_deletion():
+		return
+	if not ("damage" in body):
+		return
 	var damage : int = body.damage
 	if health - damage > 0:
 		var knockback_dir: Vector2 = Vector2(facing.x * -1, -1).normalized()
@@ -183,8 +243,7 @@ func hurt_box_entered(body: Node2D) -> void:
 		velocity.y = knockback_dir.y * 500
 		take_damage(damage)
 		heads_up_display.set_health(health)
-		for i in range(3):
-			await blink()
+		await blink()
 	else:
 		take_damage(damage)
 		heads_up_display.set_health(max(health, 0))
@@ -203,6 +262,8 @@ func _on_idle_timer_timeout() -> void:
 func blink() -> void:
 	body_sprite.modulate.v = 15
 	await get_tree().create_timer(0.05).timeout
+	if not is_instance_valid(self) or is_queued_for_deletion():
+		return
 	body_sprite.modulate.v = 1
 	await get_tree().create_timer(0.05).timeout
 
@@ -227,3 +288,7 @@ func grapple(delta) -> void :
 	var outward_speed := velocity.dot(rope_direction)
 	if outward_speed > 0.0:
 		velocity -= rope_direction * outward_speed 
+
+
+func _on_walljump_timer_timeout() -> void:
+	can_move = true
