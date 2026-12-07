@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://Interface/Menus/display_options.gd" id="2_display"]
 
 [sub_resource type="Theme" id="Theme_0awpt"]
+default_font_size = 36
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ybm76"]
 bg_color = Color(0.16206557, 0.1620656, 0.16206548, 1)
@@ -15,6 +16,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_0awpt")
 script = ExtResource("1_0awpt")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1208960370]
@@ -36,28 +38,31 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MenuContainer" unique_id=1407531004]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 28
 alignment = 1
 
 [node name="TitleLabel" type="Label" parent="MenuContainer/VBoxContainer" unique_id=1500792122]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 96
 text = "Super Mageoid"
 horizontal_alignment = 1
 
 [node name="PlayButton" type="Button" parent="MenuContainer/VBoxContainer" unique_id=934059102]
-custom_minimum_size = Vector2(220, 0)
+custom_minimum_size = Vector2(500, 84)
 layout_mode = 2
+theme_override_font_sizes/font_size = 40
 text = "Play"
 
 [node name="OptionsButton" type="Button" parent="MenuContainer/VBoxContainer" unique_id=548625354]
-custom_minimum_size = Vector2(220, 0)
+custom_minimum_size = Vector2(500, 84)
 layout_mode = 2
+theme_override_font_sizes/font_size = 40
 text = "Options"
 
 [node name="QuitButton" type="Button" parent="MenuContainer/VBoxContainer" unique_id=474824049]
-custom_minimum_size = Vector2(220, 0)
+custom_minimum_size = Vector2(500, 84)
 layout_mode = 2
+theme_override_font_sizes/font_size = 40
 text = "Quit Game"
 
 [node name="OptionsPanel" type="Panel" parent="." unique_id=815741479]
@@ -68,10 +73,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -260.0
-offset_top = -300.0
-offset_right = 260.0
-offset_bottom = 300.0
+offset_left = -460.0
+offset_top = -470.0
+offset_right = 460.0
+offset_bottom = 470.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_0awpt")
@@ -82,27 +87,28 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 20.0
-offset_top = 20.0
-offset_right = -20.0
-offset_bottom = -20.0
+offset_left = 36.0
+offset_top = 36.0
+offset_right = -36.0
+offset_bottom = -36.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 20
 
 [node name="OptionsTitle" type="Label" parent="OptionsPanel/VBoxContainer" unique_id=1585973203]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 56
 text = "Options"
 horizontal_alignment = 1
 
 [node name="DisplaySettings" type="VBoxContainer" parent="OptionsPanel/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 6
+theme_override_constants/separation = 10
 script = ExtResource("2_display")
 
 [node name="BackButton" type="Button" parent="OptionsPanel/VBoxContainer" unique_id=189058953]
+custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
 text = "Back"
 

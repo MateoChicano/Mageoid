@@ -49,6 +49,7 @@ func _ready() -> void:
 func _build_ui() -> void:
 	var mode_title := Label.new()
 	mode_title.text = "Display Mode"
+	mode_title.add_theme_font_size_override("font_size", 40)
 	add_child(mode_title)
 
 	for mode in MODES:
@@ -59,11 +60,12 @@ func _build_ui() -> void:
 		_mode_buttons.append(button)
 
 	var spacer := Control.new()
-	spacer.custom_minimum_size = Vector2(0, 8)
+	spacer.custom_minimum_size = Vector2(0, 14)
 	add_child(spacer)
 
 	_resolution_label = Label.new()
 	_resolution_label.text = "Resolution"
+	_resolution_label.add_theme_font_size_override("font_size", 40)
 	add_child(_resolution_label)
 
 	var scroll := ScrollContainer.new()
@@ -74,7 +76,7 @@ func _build_ui() -> void:
 
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 6)
+	list.add_theme_constant_override("separation", 10)
 	scroll.add_child(list)
 
 	for resolution in RESOLUTIONS:
@@ -89,7 +91,7 @@ func _create_mode_row(mode_id: String, label_text: String) -> Button:
 	var button := Button.new()
 	button.toggle_mode = true
 	button.button_group = _mode_group
-	button.custom_minimum_size = Vector2(0, 32)
+	button.custom_minimum_size = Vector2(0, 58)
 	button.set_meta("mode", mode_id)
 	button.pressed.connect(_on_mode_selected.bind(mode_id))
 
@@ -108,7 +110,7 @@ func _create_resolution_row(resolution_size: Vector2i, ratio: String) -> Button:
 	var button := Button.new()
 	button.toggle_mode = true
 	button.button_group = _resolution_group
-	button.custom_minimum_size = Vector2(0, 32)
+	button.custom_minimum_size = Vector2(0, 58)
 	button.set_meta("resolution", resolution_size)
 	button.pressed.connect(_on_resolution_selected.bind(resolution_size))
 
@@ -137,8 +139,8 @@ func _add_row_content(button: Button) -> HBoxContainer:
 	labels.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(labels)
 	labels.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	labels.offset_left = 12
-	labels.offset_right = -12
+	labels.offset_left = 24
+	labels.offset_right = -24
 	return labels
 
 

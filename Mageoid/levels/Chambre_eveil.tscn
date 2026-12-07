@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://d1xhy3m8fphpc" path="res://levels/Assets/Parallax Cave/7.png" id="5_34510"]
 [ext_resource type="Texture2D" uid="uid://dk6hcfxuajylx" path="res://levels/Assets/Parallax Cave/9.png" id="7_sx8gs"]
 [ext_resource type="PackedScene" path="res://levels/Assets/level_transition.tscn" id="8_trans"]
-[ext_resource type="PackedScene" path="res://levels/Assets/level_spawn.tscn" id="9_spawn"]
+[ext_resource type="PackedScene" uid="uid://c8q1opfqg4hdt" path="res://levels/Assets/level_spawn.tscn" id="9_spawn"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_ohtow"]
 
@@ -70,22 +70,23 @@ shape = SubResource("RectangleShape2D_1egkq")
 
 [node name="Parallax2D5" type="Parallax2D" parent="." unique_id=1861058337]
 scale = Vector2(0.7, 0.7)
-scroll_offset = Vector2(0, 5.999996)
+scroll_offset = Vector2(-105.99999, -10.999998)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D5" unique_id=1052481919]
 position = Vector2(0, -431)
 texture = ExtResource("7_sx8gs")
 
-[node name="SpawnStart" parent="." instance=ExtResource("9_spawn")]
-position = Vector2(2, -162)
-spawn_id = &"start"
+[node name="SpawnStart" parent="." unique_id=299083848 instance=ExtResource("9_spawn")]
+visible = false
+position = Vector2(-8, -179)
 is_default = true
 
-[node name="SpawnFromTest" parent="." instance=ExtResource("9_spawn")]
-position = Vector2(340, -150)
+[node name="SpawnFromTest" parent="." unique_id=1062385009 instance=ExtResource("9_spawn")]
+visible = false
+position = Vector2(-511, -149)
 spawn_id = &"from_test"
 
-[node name="LevelTransition" parent="." instance=ExtResource("8_trans")]
-position = Vector2(420, -151)
+[node name="LevelTransition" parent="." unique_id=341447737 instance=ExtResource("8_trans")]
+position = Vector2(-579, -150)
 target_scene = "res://levels/test_level.tscn"
 target_spawn = &"from_chambre"

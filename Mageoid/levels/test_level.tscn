@@ -2,11 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://5txt42x7efkl" path="res://Entities/player/player.tscn" id="1_gmgay"]
 [ext_resource type="PackedScene" uid="uid://cy8irxp5s862h" path="res://Entities/ennemy/gamboo.tscn" id="4_o6mel"]
-[ext_resource type="PackedScene" uid="uid://bvqumbie6tnrl" path="res://levels/Assets/grapple_anchor.tscn" id="4_w7r7j"]
 [ext_resource type="PackedScene" uid="uid://1hc7t32puenj" path="res://Items/Upgrades/upgrade.tscn" id="5_e7anx"]
 [ext_resource type="PackedScene" path="res://Interface/Menus/PauseMenu.tscn" id="5_pause"]
 [ext_resource type="PackedScene" path="res://levels/Assets/level_transition.tscn" id="6_trans"]
-[ext_resource type="PackedScene" path="res://levels/Assets/level_spawn.tscn" id="7_spawn"]
+[ext_resource type="PackedScene" uid="uid://c8q1opfqg4hdt" path="res://levels/Assets/level_spawn.tscn" id="7_spawn"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_sjb42"]
 
@@ -107,15 +106,6 @@ position = Vector2(4.0540543, -13.935747)
 scale = Vector2(11.715084, -38.659126)
 mesh = SubResource("QuadMesh_b3oru")
 
-[node name="Node2D" parent="." unique_id=1538028578 instance=ExtResource("4_w7r7j")]
-position = Vector2(354, 260)
-
-[node name="Node2D2" parent="." unique_id=1939061898 instance=ExtResource("4_w7r7j")]
-position = Vector2(664, 268)
-
-[node name="Node2D3" parent="." unique_id=531479048 instance=ExtResource("4_w7r7j")]
-position = Vector2(39, 267)
-
 [node name="PauseMenu" parent="." unique_id=1389406622 instance=ExtResource("5_pause")]
 visible = false
 
@@ -123,22 +113,25 @@ visible = false
 
 [node name="Node2D4" parent="." unique_id=1858806097 instance=ExtResource("5_e7anx")]
 position = Vector2(353, 419)
-ability = 13
+ability = 10
 
 [node name="Node2D5" parent="." unique_id=1078168512 instance=ExtResource("5_e7anx")]
 position = Vector2(508, 418)
-ability = 24
+type = 2
+ability = 16
 
 [node name="SpawnStart" parent="." unique_id=1280208430 instance=ExtResource("7_spawn")]
+visible = false
 position = Vector2(210, 361)
 is_default = true
 
 [node name="SpawnFromChambre" parent="." unique_id=942528006 instance=ExtResource("7_spawn")]
-position = Vector2(770, 450)
+visible = false
+position = Vector2(1045, 459)
 spawn_id = &"from_chambre"
 
 [node name="LevelTransition" parent="." unique_id=210646929 instance=ExtResource("6_trans")]
-position = Vector2(850, 453)
+position = Vector2(1098, 457)
 target_scene = "res://levels/Chambre_eveil.tscn"
 target_spawn = &"from_test"
 

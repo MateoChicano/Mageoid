@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bn2s1gqfhpepx" path="res://Entities/player/bullets/bullet.gd" id="1_ftg5v"]
 [ext_resource type="Texture2D" uid="uid://crfufjfmellov" path="res://Entities/player/bullets/Bullet_base.png" id="2_mv8h2"]
+[ext_resource type="Script" uid="uid://bjwjh73j50anu" path="res://Entities/player/bullets/bullet_trail.gd" id="3_trail"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_twgj4"]
 size = Vector2(20, 10)
@@ -24,5 +25,11 @@ collision_mask = 17
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=269284327]
 shape = SubResource("RectangleShape2D_twgj4")
+
+[node name="Trail" type="Node2D" parent="."]
+script = ExtResource("3_trail")
+color_start = Color(0.3, 1, 1, 0.55)
+color_end = Color(0, 0.4, 1, 0)
+lifetime = 0.15
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_bullet_body_entered"]

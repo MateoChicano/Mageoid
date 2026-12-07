@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c8q1opfqg4hdt"]
 
-[ext_resource type="Script" path="res://levels/Assets/level_spawn.gd" id="1_spawn"]
+[ext_resource type="Script" uid="uid://bp4f88thfesjc" path="res://levels/Assets/level_spawn.gd" id="1_spawn"]
 
-[node name="LevelSpawn" type="Marker2D"]
+[node name="LevelSpawn" type="Marker2D" unique_id=577813176]
 script = ExtResource("1_spawn")
