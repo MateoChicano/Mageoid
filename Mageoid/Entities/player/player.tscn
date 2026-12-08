@@ -3,9 +3,12 @@
 [ext_resource type="Script" uid="uid://0nnho7r0uuo" path="res://Entities/player/player.gd" id="1_qjpfe"]
 [ext_resource type="Texture2D" uid="uid://cywsfspcetwlg" path="res://Entities/player/mageoid_morph_hat.png" id="2_y660y"]
 [ext_resource type="Texture2D" uid="uid://bja5uiu08qqa3" path="res://Entities/player/Mageoid_idle.png" id="3_q6ntu"]
+[ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="3_q735b"]
 [ext_resource type="Script" uid="uid://d2ly7jsiln137" path="res://Entities/player/handgun.gd" id="4_3we0j"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_kyxaw"]
 [ext_resource type="PackedScene" uid="uid://csa7vh4snrxoa" path="res://Interface/HeadsUpDisplay.tscn" id="4_nqdw5"]
 [ext_resource type="Texture2D" uid="uid://oxvqidgcrght" path="res://Entities/player/Mageoid_hand.png" id="4_y660y"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_pcamhost"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gmgay"]
 radius = 12.0
@@ -531,6 +534,9 @@ transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition
 
 [sub_resource type="SphereMesh" id="SphereMesh_rt2cs"]
 
+[sub_resource type="Resource" id="Resource_kyxaw"]
+script = ExtResource("4_kyxaw")
+
 [node name="player" type="CharacterBody2D" unique_id=817353588]
 collision_layer = 64
 script = ExtResource("1_qjpfe")
@@ -555,9 +561,6 @@ collision_mask = 8
 position = Vector2(2.5, -4.5)
 shape = SubResource("RectangleShape2D_y660y")
 debug_color = Color(0.22016424, 0.6286104, 0.34133157, 0.41960785)
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1347235426]
-zoom = Vector2(3.32, 3.32)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1711545104]
 libraries/ = SubResource("AnimationLibrary_y660y")
@@ -603,6 +606,34 @@ one_shot = true
 
 [node name="walljump_timer" type="Timer" parent="Timers" unique_id=1462516531]
 one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=512126848]
+physics_interpolation_mode = 1
+top_level = true
+zoom = Vector2(2.5, 2.5)
+editor_draw_limits = true
+
+[node name="PhantomCameraHost" type="Node" parent="Camera2D" unique_id=540009445]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("5_pcamhost")
+host_layers = 64
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="PhantomCamera2D" type="Node2D" parent="." unique_id=1852473811 node_paths=PackedStringArray("follow_target")]
+top_level = true
+script = ExtResource("3_q735b")
+follow_mode = 5
+follow_target = NodePath("..")
+zoom = Vector2(2.5, 2.5)
+tween_resource = SubResource("Resource_kyxaw")
+host_layers = 64
+dead_zone_width = Vector2(0.16616768, 0.16616768)
+dead_zone_height = Vector2(0.14371234, 0.14371234)
+show_viewfinder_in_play = true
+interactive_dead_zone = 1
+draw_limits = true
+metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
 [connection signal="body_entered" from="hurtbox" to="." method="hurt_box_entered"]
 [connection signal="timeout" from="Timers/idle_timer" to="." method="_on_idle_timer_timeout"]

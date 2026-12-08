@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://Interface/Menus/PauseMenu.tscn" id="5_pause"]
 [ext_resource type="PackedScene" path="res://levels/Assets/level_transition.tscn" id="6_trans"]
 [ext_resource type="PackedScene" uid="uid://c8q1opfqg4hdt" path="res://levels/Assets/level_spawn.tscn" id="7_spawn"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="8_ly3hx"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_sjb42"]
 
@@ -14,6 +15,9 @@ size = Vector2(1186, 171)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gmgay"]
 size = Vector2(1186, 202.05417)
+
+[sub_resource type="Resource" id="Resource_ur00s"]
+script = ExtResource("8_ly3hx")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pdtm5"]
 size = Vector2(11.689178, 38.87754)
@@ -56,6 +60,14 @@ position = Vector2(210, 361)
 
 [node name="walljump_timer" parent="player/Timers" parent_id_path=PackedInt32Array(1678342468, 402764336) index="2" unique_id=1462516531]
 wait_time = 0.5
+
+[node name="PhantomCamera2D" parent="player" index="7" unique_id=606345272]
+position = Vector2(210, 361)
+tween_resource = SubResource("Resource_ur00s")
+dead_zone_height = Vector2(0.23333332, 0.16666667)
+
+[node name="Camera2D" parent="player" index="8" unique_id=1231217192]
+position = Vector2(210, 361)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=114649955]
 position = Vector2(1140, 501.00003)
