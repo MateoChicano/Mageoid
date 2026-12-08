@@ -5,22 +5,12 @@ class_name Player extends Entity
 @export var coyote_time: float = 0.12
 @export var invincibility_time: float = 2.0
 
-@export_group("Camera")
-## Decalage maximal de la camera dans la direction visee (en pixels monde).
-@export var aim_camera_offset: Vector2 = Vector2(140.0, 90.0)
-## Vitesse de lissage du decalage de visee (plus grand = plus reactif).
-@export var aim_camera_lerp_speed: float = 8.0
-## Distance maximale (en pixels monde) dont la camera peut descendre sous le joueur.
-## Empeche la vue de s'enfoncer dans le sol en visant vers le bas ou en tombant.
-@export var camera_max_below_player: float = 24.0
-
 @onready var handgun: Node2D = $handgun
 @onready var body_sprite: Sprite2D = $Sprite2D
 @onready var hurtbox: Area2D = $hurtbox
 @onready var idle_timer: Timer = $Timers/idle_timer
 @onready var walljump_timer: Timer = $Timers/walljump_timer
 @onready var heads_up_display: Control = $HUDLayer/HeadsUpDisplay
-@onready var phantom_camera: PhantomCamera2D = $PhantomCamera2D
 
 
 var max_health: int = 100
@@ -75,8 +65,6 @@ func _physics_process(delta: float) -> void:
 
 
 	get_input()
-	_update_aim_camera(delta)
-	_update_camera_bounds()
 	move_and_slide()
 
 	if is_grappled and is_instance_valid(grapple_point):
@@ -247,33 +235,6 @@ func get_input() -> void:
 	if Input.is_action_just_released("aim"):
 		handgun.rotation = facing.angle()
 	
-
-## Decale la camera vers la direction visee, comme dans Metroid Dread.
-func _update_aim_camera(delta: float) -> void:
-	if phantom_camera == null:
-		return
-
-	var target_offset := Vector2.ZERO
-	if is_aiming and aim_direction != Vector2.ZERO:
-		target_offset = Vector2(
-			aim_direction.x * aim_camera_offset.x,
-			aim_direction.y * aim_camera_offset.y
-		)
-
-	# Lissage exponentiel : fluide et independant du framerate.
-	var weight := 1.0 - exp(-aim_camera_lerp_speed * delta)
-	phantom_camera.follow_offset = phantom_camera.follow_offset.lerp(target_offset, weight)
-
-
-## Limite la descente de la camera sous le joueur pour ne pas voir sous le sol.
-func _update_camera_bounds() -> void:
-	if phantom_camera == null:
-		return
-	# La limite de la PhantomCamera s'applique au bas de son cadre de camera.
-	var half_height := get_viewport_rect().size.y / (2.0 * phantom_camera.zoom.y)
-	var limit_bottom := global_position.y + camera_max_below_player + half_height
-	phantom_camera.limit_bottom = roundi(limit_bottom)
-
 
 func hurt_box_entered(body: Node2D) -> void:
 	if is_invincible or is_dead or is_queued_for_deletion():

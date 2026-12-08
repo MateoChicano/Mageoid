@@ -15,6 +15,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1egkq"]
 size = Vector2(1209, 202)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_room"]
+size = Vector2(1209, 701)
+
 [node name="Node2D" type="Node2D" unique_id=837867238]
 
 [node name="parallax" type="Node2D" parent="." unique_id=2061987187]
@@ -90,3 +93,11 @@ spawn_id = &"from_test"
 position = Vector2(-579, -150)
 target_scene = "res://levels/test_level.tscn"
 target_spawn = &"from_chambre"
+
+[node name="RoomBounds" type="StaticBody2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomBounds"]
+position = Vector2(0, -249.5)
+shape = SubResource("RectangleShape2D_room")
