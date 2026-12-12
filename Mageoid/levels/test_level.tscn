@@ -132,8 +132,7 @@ ability = 10
 
 [node name="Node2D5" parent="." unique_id=1078168512 instance=ExtResource("5_e7anx")]
 position = Vector2(508, 418)
-type = 2
-ability = 16
+ability = 9
 
 [node name="SpawnStart" parent="." unique_id=1280208430 instance=ExtResource("7_spawn")]
 visible = false
@@ -151,6 +150,7 @@ target_scene = "res://levels/Chambre_eveil.tscn"
 target_spawn = &"from_test"
 
 [node name="RoomBounds" type="StaticBody2D" parent="." unique_id=540525195]
+visible = false
 collision_layer = 0
 collision_mask = 0
 
