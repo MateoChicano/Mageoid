@@ -27,6 +27,11 @@ var is_invincible: bool = false
 var invincibility_timer: float = 0.0
 var coyote_timer: float = 0.0
 
+## Elan conserve en arrivant dans un niveau via une transition (metroidvania).
+var entry_velocity: Vector2 = Vector2.ZERO
+var entry_timer: float = 0.0
+var entry_interruptible: bool = true
+
 const knockback_force: int = 1000
 
 # Called when the node enters the scene tree for the first time.
@@ -59,6 +64,7 @@ func _on_ability_unlocked(ability: int) -> void:
 func _physics_process(delta: float) -> void:
 	_update_coyote_time(delta)
 	_update_invincibility(delta)
+	_update_entry_motion(delta)
 
 	if !self.is_on_floor():
 		self.velocity.y += self.GRAVITY * delta
@@ -69,6 +75,29 @@ func _physics_process(delta: float) -> void:
 
 	if is_grappled and is_instance_valid(grapple_point):
 		grapple(delta)
+
+
+## Lance un court deplacement automatique (entree/sortie de porte).
+## `interruptible` : le joueur peut reprendre la main en poussant dans l'autre sens.
+func start_entry_motion(direction: Vector2, speed: float, duration: float = 0.3, interruptible: bool = true) -> void:
+	if direction == Vector2.ZERO:
+		return
+
+	direction = direction.normalized()
+	entry_velocity = direction * speed
+	entry_timer = maxf(duration, 0.0)
+	entry_interruptible = interruptible
+
+	if absf(direction.x) > 0.01:
+		facing = Vector2(signf(direction.x), 0.0)
+		if body_sprite:
+			body_sprite.flip_h = facing.x < 0.0
+		if handgun and handgun.sprite:
+			handgun.sprite.flip_v = facing.x < 0.0
+
+
+func _update_entry_motion(delta: float) -> void:
+	entry_timer = maxf(entry_timer - delta, 0.0)
 
 
 func _update_coyote_time(delta: float) -> void:
@@ -129,8 +158,19 @@ func get_input() -> void:
 	if input_direction:
 		handgun.rotation = input_direction.angle()
 
+	# Le joueur peut reprendre la main immediatement en poussant dans l'autre sens.
+	if entry_interruptible and entry_timer > 0.0 and absf(horizontal_input) > 0.1:
+		if signf(horizontal_input) != signf(entry_velocity.x):
+			entry_timer = 0.0
+
 	if can_move and !is_grappled:
-		self.velocity = lerp(self.velocity, Vector2(horizontal_input * speed, self.velocity.y), 0.25)
+		if entry_timer > 0.0:
+			if absf(entry_velocity.x) >= absf(entry_velocity.y):
+				self.velocity.x = entry_velocity.x
+			else:
+				self.velocity.y = entry_velocity.y
+		else:
+			self.velocity = lerp(self.velocity, Vector2(horizontal_input * speed, self.velocity.y), 0.25)
 
 	if Input.is_action_pressed("left"):
 		is_crouched = false

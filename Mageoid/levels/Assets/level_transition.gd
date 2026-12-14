@@ -12,6 +12,11 @@ class_name LevelTransition extends Area2D
 ## Identifiant du `LevelSpawn` d'arrivee dans la scene cible.
 @export var target_spawn: StringName = &"start"
 
+## Direction dans laquelle le joueur sort du niveau par cette zone.
+## Zero = deduite automatiquement (du spawn d'arrivee vers la zone).
+## En arrivant par cette transition, le joueur avance dans le sens oppose.
+@export var exit_direction: Vector2 = Vector2.ZERO
+
 ## Si vrai, la zone ne peut declencher qu'une seule fois par chargement.
 @export var one_shot: bool = true
 
@@ -27,13 +32,32 @@ class_name LevelTransition extends Area2D
 		queue_redraw()
 
 var _triggered := false
+## Corps ignore jusqu'a ce qu'il quitte la zone (joueur qui vient d'arriver).
+var _ignored_body: Node = null
+var _ignore_deadline_msec := 0
 
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
 	area_entered.connect(_on_area_entered)
 	if not Engine.is_editor_hint():
 		add_to_group(&"level_transition")
+
+
+func _physics_process(_delta: float) -> void:
+	if _ignored_body == null:
+		return
+	# Securite : on ne bloque jamais indefiniment la transition.
+	if not is_instance_valid(_ignored_body) or Time.get_ticks_msec() >= _ignore_deadline_msec:
+		_ignored_body = null
+
+
+## Ignore `body` jusqu'a ce qu'il sorte de la zone.
+## Utilise a l'arrivee pour eviter de re-changer de niveau immediatement.
+func ignore_body_until_exit(body: Node) -> void:
+	_ignored_body = body
+	_ignore_deadline_msec = Time.get_ticks_msec() + 2000
 
 
 func _draw() -> void:
@@ -59,8 +83,15 @@ func _on_area_entered(area: Area2D) -> void:
 	_try_trigger(area.owner if area.owner != null else area)
 
 
+func _on_body_exited(body: Node2D) -> void:
+	if body == _ignored_body:
+		_ignored_body = null
+
+
 func _try_trigger(node: Node) -> void:
 	if _triggered or node == null:
+		return
+	if _is_ignored(node):
 		return
 	if not _is_player(node):
 		return
@@ -70,7 +101,22 @@ func _try_trigger(node: Node) -> void:
 
 	if one_shot:
 		_triggered = true
-	LevelManager.change_level(target_scene, target_spawn)
+
+	var source_scene := ""
+	var level := get_tree().current_scene
+	if level != null:
+		source_scene = level.scene_file_path
+	LevelManager.change_level(target_scene, target_spawn, source_scene, exit_direction)
+
+
+func _is_ignored(node: Node) -> bool:
+	if _ignored_body == null:
+		return false
+	if node == _ignored_body:
+		return true
+	if node.owner == _ignored_body:
+		return true
+	return false
 
 
 func _is_player(node: Node) -> bool:
