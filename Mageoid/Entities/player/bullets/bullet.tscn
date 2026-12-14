@@ -12,9 +12,8 @@ script = ExtResource("1_twgj4")
 speed = 1500
 damage = 1
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1151578564]
-position = Vector2(-0.5000005, 1.1875007)
-scale = Vector2(0.031944443, 0.027256945)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1073721043]
+scale = Vector2(0.44, 0.44)
 texture = ExtResource("2_rktpb")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=455993422]
@@ -24,7 +23,7 @@ collision_mask = 17
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=269284327]
 shape = SubResource("RectangleShape2D_twgj4")
 
-[node name="Trail" type="Node2D" parent="."]
+[node name="Trail" type="Node2D" parent="." unique_id=1499773003]
 script = ExtResource("3_trail")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_bullet_body_entered"]

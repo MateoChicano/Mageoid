@@ -35,11 +35,47 @@ func _ready() -> void:
 	_player = get_parent() as Player
 	_apply_room_limits()
 
+	# Au changement de niveau, le joueur est replace sur un spawn apres le
+	# chargement de la scene : on recentre alors la camera sans glissement.
+	LevelManager.level_changed.connect(_on_level_changed)
+
 
 func _physics_process(delta: float) -> void:
 	if not Engine.is_editor_hint():
 		_update_aim_offset(delta)
 	super._physics_process(delta)
+
+
+func _on_level_changed(_scene_path: String) -> void:
+	snap_to_player()
+
+
+## Recentre instantanement la camera sur le joueur, bornes de salle incluses.
+## A utiliser apres un deplacement brutal du joueur (changement de niveau) pour
+## eviter que la camera ne glisse depuis sa position precedente.
+func snap_to_player() -> void:
+	if not is_instance_valid(follow_target):
+		return
+
+	# Repart d'une base propre : pas d'inertie de visee ni de lookahead.
+	_reset_lookahead()
+	_follow_velocity_ref = Vector2.ZERO
+	_rotation_velocity_ref = 0.0
+
+	# Position desiree, bornee au rectangle de la salle comme le fait la
+	# PhantomCamera lors d'un deplacement normal.
+	var target := _get_target_position_offset()
+	if _limit_inactive_pcam and not _tween_skip:
+		target = _set_limit_clamp_position(target)
+
+	global_position = target
+	_follow_target_position = target
+	_is_previous_tick_valid = true
+	_transform_output = Transform2D(global_transform.get_rotation(), target)
+
+	# Force le Camera2D de l'hote a suivre immediatement (sans interpolation).
+	if is_instance_valid(_phantom_camera_manager):
+		_phantom_camera_manager.pcam_teleport.emit(self)
 
 
 ## Applique le rectangle de la salle comme limites de la camera.

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dtomd5dxrdhbg"]
 
-[ext_resource type="Texture2D" uid="uid://d1xn0v8mdvi0u" path="res://levels/Assets/CrystalParallax/1.png" id="1_nsx1n"]
+[ext_resource type="Texture2D" uid="uid://co5cjdiv4p8dy" path="res://levels/Assets/Parallax Cave/1.png" id="1_34510"]
 [ext_resource type="PackedScene" uid="uid://5txt42x7efkl" path="res://Entities/player/player.tscn" id="1_nv0gl"]
-[ext_resource type="Texture2D" uid="uid://lfuefbubxerf" path="res://levels/Assets/CrystalParallax/2.png" id="2_rctj4"]
+[ext_resource type="Texture2D" uid="uid://dlxj10ovys377" path="res://levels/Assets/Parallax Cave/2.png" id="2_sx8gs"]
 [ext_resource type="Texture2D" uid="uid://dh3t10whlklnn" path="res://levels/Assets/Parallax Cave/4.png" id="3_swuv5"]
 [ext_resource type="Texture2D" uid="uid://jmny88j7w7sl" path="res://levels/Assets/Parallax Cave/5.png" id="4_mvl2t"]
 [ext_resource type="Texture2D" uid="uid://d1xhy3m8fphpc" path="res://levels/Assets/Parallax Cave/7.png" id="5_34510"]
@@ -13,30 +13,34 @@
 [sub_resource type="QuadMesh" id="QuadMesh_ohtow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1egkq"]
-size = Vector2(1209, 202)
+size = Vector2(1209, 108.7)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_room"]
 size = Vector2(7106, 701)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rt2cs"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_3n41c"]
 
 [node name="Node2D" type="Node2D" unique_id=837867238]
 
 [node name="parallax" type="Parallax2D" parent="." unique_id=498872069]
 repeat_size = Vector2(1920, 0)
-repeat_times = 3
+repeat_times = 2
 
 [node name="sky" type="Parallax2D" parent="parallax" unique_id=1537571429]
 scroll_scale = Vector2(0.1, 1)
 scroll_offset = Vector2(-44, -440)
 
 [node name="Sprite2D" type="Sprite2D" parent="parallax/sky" unique_id=1101630681]
-texture = ExtResource("1_nsx1n")
+texture = ExtResource("1_34510")
 
 [node name="Parallax2D2" type="Parallax2D" parent="parallax" unique_id=175055161]
 scroll_scale = Vector2(0.2, 1)
 scroll_offset = Vector2(0, -435)
 
 [node name="Sprite2D" type="Sprite2D" parent="parallax/Parallax2D2" unique_id=676319286]
-texture = ExtResource("2_rctj4")
+texture = ExtResource("2_sx8gs")
 
 [node name="Parallax2D3" type="Parallax2D" parent="parallax" unique_id=1625705311]
 scroll_scale = Vector2(0.3, 1)
@@ -59,26 +63,31 @@ scroll_scale = Vector2(0.7, 1)
 position = Vector2(0, -429)
 texture = ExtResource("5_34510")
 
-[node name="Parallax2D5" type="Parallax2D" parent="parallax" unique_id=1861058337]
-scale = Vector2(0.9999998, 0.9999998)
-
-[node name="Sprite2D" type="Sprite2D" parent="parallax/Parallax2D5" unique_id=1052481919]
-position = Vector2(0, -431)
-texture = ExtResource("7_sx8gs")
+[node name="player" parent="." unique_id=817353588 instance=ExtResource("1_nv0gl")]
+position = Vector2(-54, -261)
 
 [node name="RigidBody2D" type="StaticBody2D" parent="." unique_id=269186109]
 scale = Vector2(6.628571, 1.4285713)
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="RigidBody2D" unique_id=945492554]
 modulate = Color(0.22745098, 1, 0.1254902, 1)
-scale = Vector2(1210.0001, 203)
+position = Vector2(0, 46.899998)
+scale = Vector2(1210.0001, 109.2)
 mesh = SubResource("QuadMesh_ohtow")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=913200953]
+position = Vector2(0, 46.649986)
+scale = Vector2(0.9999999, 0.9999998)
 shape = SubResource("RectangleShape2D_1egkq")
 
-[node name="player" parent="." unique_id=817353588 instance=ExtResource("1_nv0gl")]
-position = Vector2(-54, -261)
+[node name="Parallax2D5" type="Parallax2D" parent="." unique_id=1861058337]
+scale = Vector2(0.99999976, 0.99999976)
+repeat_size = Vector2(1920, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D5" unique_id=1052481919]
+position = Vector2(0, -431)
+texture = ExtResource("7_sx8gs")
 
 [node name="SpawnStart" parent="." unique_id=299083848 instance=ExtResource("9_spawn")]
 visible = false
@@ -91,14 +100,26 @@ position = Vector2(-511, -149)
 spawn_id = &"from_test"
 
 [node name="LevelTransition" parent="." unique_id=341447737 instance=ExtResource("8_trans")]
-position = Vector2(-837, -195)
+position = Vector2(-752, -60)
 target_scene = "res://levels/test_level.tscn"
 target_spawn = &"from_chambre"
 
 [node name="RoomBounds" type="StaticBody2D" parent="." unique_id=1861473909]
+visible = false
 collision_layer = 0
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomBounds" unique_id=315720311]
 position = Vector2(611, -249.5)
 shape = SubResource("RectangleShape2D_room")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2141649190]
+position = Vector2(-869, -271)
+scale = Vector2(1, 26.25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=62282987]
+shape = SubResource("RectangleShape2D_rt2cs")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D" unique_id=1332132427]
+scale = Vector2(20, 20)
+mesh = SubResource("QuadMesh_3n41c")
