@@ -1,0 +1,541 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Entities/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://Interface/Menus/PauseMenu.tscn" id="pause"]
+[ext_resource type="PackedScene" path="res://levels/Assets/level_transition.tscn" id="trans"]
+[ext_resource type="PackedScene" path="res://levels/Assets/level_spawn.tscn" id="spawn"]
+[ext_resource type="PackedScene" path="res://Entities/ennemy/gamboo.tscn" id="gamboo"]
+[ext_resource type="Texture2D" path="res://levels/Assets/Parallax Cave/1.png" id="bg1"]
+[ext_resource type="Texture2D" path="res://levels/Assets/Parallax Cave/2.png" id="bg2"]
+[ext_resource type="Texture2D" path="res://levels/Assets/Parallax Cave/4.png" id="bg4"]
+[ext_resource type="Texture2D" path="res://levels/Assets/Parallax Cave/5.png" id="bg5"]
+[ext_resource type="Texture2D" path="res://levels/Assets/Parallax Cave/7.png" id="bg7"]
+
+[sub_resource type="QuadMesh" id="Quad"]
+
+[sub_resource type="RectangleShape2D" id="Rect_128x96"]
+size = Vector2(128, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect_128x896"]
+size = Vector2(128, 896)
+
+[sub_resource type="RectangleShape2D" id="Rect_128x288"]
+size = Vector2(128, 288)
+
+[sub_resource type="RectangleShape2D" id="Rect_128x704"]
+size = Vector2(128, 704)
+
+[sub_resource type="RectangleShape2D" id="Rect_1216x96"]
+size = Vector2(1216, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect_544x96"]
+size = Vector2(544, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect_576x96"]
+size = Vector2(576, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect_32x160"]
+size = Vector2(32, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_160x32"]
+size = Vector2(160, 32)
+
+[sub_resource type="RectangleShape2D" id="Rect_256x32"]
+size = Vector2(256, 32)
+
+[sub_resource type="RectangleShape2D" id="Rect_128x192"]
+size = Vector2(128, 192)
+
+[sub_resource type="RectangleShape2D" id="Rect_128x10"]
+size = Vector2(128, 10)
+
+[sub_resource type="RectangleShape2D" id="Rect_160x10"]
+size = Vector2(160, 10)
+
+[sub_resource type="RectangleShape2D" id="Rect_48x96"]
+size = Vector2(48, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect_96x48"]
+size = Vector2(96, 48)
+
+[sub_resource type="RectangleShape2D" id="Rect_1472x1088"]
+size = Vector2(1472, 1088)
+
+[node name="Pied_du_clocher" type="Node2D"]
+
+[node name="parallax" type="Node2D" parent="."]
+modulate = Color(0.311, 0.189, 0.395, 1)
+z_index = -20
+
+[node name="Couche_bg1" type="Parallax2D" parent="parallax"]
+scale = Vector2(1.017, 1.017)
+scroll_scale = Vector2(0.1, 1)
+repeat_size = Vector2(1920, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="parallax/Couche_bg1"]
+position = Vector2(0, -441)
+texture = ExtResource("bg1")
+
+[node name="Couche_bg2" type="Parallax2D" parent="parallax"]
+scale = Vector2(1.017, 1.017)
+scroll_scale = Vector2(0.2, 1)
+repeat_size = Vector2(1920, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="parallax/Couche_bg2"]
+position = Vector2(0, -441)
+texture = ExtResource("bg2")
+
+[node name="Couche_bg4" type="Parallax2D" parent="parallax"]
+scale = Vector2(1.017, 1.017)
+scroll_scale = Vector2(0.3, 1)
+repeat_size = Vector2(1920, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="parallax/Couche_bg4"]
+position = Vector2(0, -441)
+texture = ExtResource("bg4")
+
+[node name="Couche_bg5" type="Parallax2D" parent="parallax"]
+scale = Vector2(1.017, 1.017)
+scroll_scale = Vector2(0.5, 1)
+repeat_size = Vector2(1920, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="parallax/Couche_bg5"]
+position = Vector2(0, -441)
+texture = ExtResource("bg5")
+
+[node name="Couche_bg7" type="Parallax2D" parent="parallax"]
+scale = Vector2(1.017, 1.017)
+scroll_scale = Vector2(0.7, 1)
+repeat_size = Vector2(1920, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="parallax/Couche_bg7"]
+position = Vector2(0, -441)
+texture = ExtResource("bg7")
+
+[node name="Decor" type="Node2D" parent="."]
+z_index = -10
+
+[node name="Fond" type="MeshInstance2D" parent="Decor"]
+modulate = Color(0.311, 0.189, 0.395, 0.35)
+position = Vector2(336, -416)
+scale = Vector2(32, 832)
+mesh = SubResource("Quad")
+
+[node name="Fond2" type="MeshInstance2D" parent="Decor"]
+modulate = Color(0.311, 0.189, 0.395, 0.35)
+position = Vector2(912, -416)
+scale = Vector2(32, 832)
+mesh = SubResource("Quad")
+
+[node name="Fond3" type="MeshInstance2D" parent="Decor"]
+modulate = Color(0.311, 0.189, 0.395, 0.35)
+position = Vector2(608, -576)
+scale = Vector2(128, 256)
+mesh = SubResource("Quad")
+
+[node name="Murs" type="Node2D" parent="."]
+
+[node name="Mur_gauche" type="StaticBody2D" parent="Murs"]
+position = Vector2(-64, 48)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Murs/Mur_gauche"]
+shape = SubResource("Rect_128x96")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Murs/Mur_gauche"]
+modulate = Color(0.138, 0.084, 0.176, 1)
+scale = Vector2(128, 96)
+mesh = SubResource("Quad")
+
+[node name="Mur_gauche2" type="StaticBody2D" parent="Murs"]
+position = Vector2(-64, -544)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Murs/Mur_gauche2"]
+shape = SubResource("Rect_128x896")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Murs/Mur_gauche2"]
+modulate = Color(0.138, 0.084, 0.176, 1)
+scale = Vector2(128, 896)
+mesh = SubResource("Quad")
+
+[node name="Mur_droit" type="StaticBody2D" parent="Murs"]
+position = Vector2(1280, -48)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Murs/Mur_droit"]
+shape = SubResource("Rect_128x288")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Murs/Mur_droit"]
+modulate = Color(0.138, 0.084, 0.176, 1)
+scale = Vector2(128, 288)
+mesh = SubResource("Quad")
+
+[node name="Mur_droit2" type="StaticBody2D" parent="Murs"]
+position = Vector2(1280, -640)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Murs/Mur_droit2"]
+shape = SubResource("Rect_128x704")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Murs/Mur_droit2"]
+modulate = Color(0.138, 0.084, 0.176, 1)
+scale = Vector2(128, 704)
+mesh = SubResource("Quad")
+
+[node name="Sol" type="StaticBody2D" parent="Murs"]
+position = Vector2(608, 48)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Murs/Sol"]
+shape = SubResource("Rect_1216x96")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Murs/Sol"]
+modulate = Color(0.138, 0.084, 0.176, 1)
+scale = Vector2(1216, 96)
+mesh = SubResource("Quad")
+
+[node name="Plafond" type="StaticBody2D" parent="Murs"]
+position = Vector2(272, -944)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Murs/Plafond"]
+shape = SubResource("Rect_544x96")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Murs/Plafond"]
+modulate = Color(0.138, 0.084, 0.176, 1)
+scale = Vector2(544, 96)
+mesh = SubResource("Quad")
+
+[node name="Plafond2" type="StaticBody2D" parent="Murs"]
+position = Vector2(928, -944)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Murs/Plafond2"]
+shape = SubResource("Rect_576x96")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Murs/Plafond2"]
+modulate = Color(0.138, 0.084, 0.176, 1)
+scale = Vector2(576, 96)
+mesh = SubResource("Quad")
+
+[node name="Bouchons" type="Node2D" parent="."]
+visible = false
+
+[node name="Bouchon" type="StaticBody2D" parent="Bouchons"]
+position = Vector2(-144, -48)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bouchons/Bouchon"]
+shape = SubResource("Rect_32x160")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Bouchons/Bouchon"]
+modulate = Color(0.138, 0.084, 0.176, 1)
+scale = Vector2(32, 160)
+mesh = SubResource("Quad")
+
+[node name="Bouchon2" type="StaticBody2D" parent="Bouchons"]
+position = Vector2(592, -1008)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bouchons/Bouchon2"]
+shape = SubResource("Rect_160x32")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Bouchons/Bouchon2"]
+modulate = Color(0.138, 0.084, 0.176, 1)
+scale = Vector2(160, 32)
+mesh = SubResource("Quad")
+
+[node name="Bouchon3" type="StaticBody2D" parent="Bouchons"]
+position = Vector2(1360, -240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bouchons/Bouchon3"]
+shape = SubResource("Rect_32x160")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Bouchons/Bouchon3"]
+modulate = Color(0.138, 0.084, 0.176, 1)
+scale = Vector2(32, 160)
+mesh = SubResource("Quad")
+
+[node name="Plateformes" type="Node2D" parent="."]
+
+[node name="Plateforme" type="StaticBody2D" parent="Plateformes"]
+position = Vector2(1088, -176)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plateformes/Plateforme"]
+shape = SubResource("Rect_256x32")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plateformes/Plateforme"]
+modulate = Color(0.483, 0.294, 0.615, 1)
+scale = Vector2(256, 32)
+mesh = SubResource("Quad")
+
+[node name="Plateforme2" type="StaticBody2D" parent="Plateformes"]
+position = Vector2(480, -432)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plateformes/Plateforme2"]
+shape = SubResource("Rect_256x32")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plateformes/Plateforme2"]
+modulate = Color(0.483, 0.294, 0.615, 1)
+scale = Vector2(256, 32)
+mesh = SubResource("Quad")
+
+[node name="Plafond" type="StaticBody2D" parent="Plateformes"]
+position = Vector2(128, -800)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plateformes/Plafond"]
+shape = SubResource("Rect_128x192")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plateformes/Plafond"]
+modulate = Color(0.138, 0.084, 0.176, 1)
+scale = Vector2(128, 192)
+mesh = SubResource("Quad")
+
+[node name="Plafond2" type="StaticBody2D" parent="Plateformes"]
+position = Vector2(1088, -800)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plateformes/Plafond2"]
+shape = SubResource("Rect_128x192")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plateformes/Plafond2"]
+modulate = Color(0.138, 0.084, 0.176, 1)
+scale = Vector2(128, 192)
+mesh = SubResource("Quad")
+
+[node name="Traversable" type="StaticBody2D" parent="Plateformes"]
+position = Vector2(832, -91)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plateformes/Traversable"]
+shape = SubResource("Rect_128x10")
+one_way_collision = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plateformes/Traversable"]
+modulate = Color(0.690, 0.420, 0.878, 1)
+scale = Vector2(128, 10)
+mesh = SubResource("Quad")
+
+[node name="Traversable2" type="StaticBody2D" parent="Plateformes"]
+position = Vector2(640, -155)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plateformes/Traversable2"]
+shape = SubResource("Rect_128x10")
+one_way_collision = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plateformes/Traversable2"]
+modulate = Color(0.690, 0.420, 0.878, 1)
+scale = Vector2(128, 10)
+mesh = SubResource("Quad")
+
+[node name="Traversable3" type="StaticBody2D" parent="Plateformes"]
+position = Vector2(672, -251)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plateformes/Traversable3"]
+shape = SubResource("Rect_128x10")
+one_way_collision = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plateformes/Traversable3"]
+modulate = Color(0.690, 0.420, 0.878, 1)
+scale = Vector2(128, 10)
+mesh = SubResource("Quad")
+
+[node name="Traversable4" type="StaticBody2D" parent="Plateformes"]
+position = Vector2(832, -347)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plateformes/Traversable4"]
+shape = SubResource("Rect_128x10")
+one_way_collision = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plateformes/Traversable4"]
+modulate = Color(0.690, 0.420, 0.878, 1)
+scale = Vector2(128, 10)
+mesh = SubResource("Quad")
+
+[node name="Traversable5" type="StaticBody2D" parent="Plateformes"]
+position = Vector2(256, -347)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plateformes/Traversable5"]
+shape = SubResource("Rect_128x10")
+one_way_collision = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plateformes/Traversable5"]
+modulate = Color(0.690, 0.420, 0.878, 1)
+scale = Vector2(128, 10)
+mesh = SubResource("Quad")
+
+[node name="Traversable6" type="StaticBody2D" parent="Plateformes"]
+position = Vector2(704, -539)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plateformes/Traversable6"]
+shape = SubResource("Rect_128x10")
+one_way_collision = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plateformes/Traversable6"]
+modulate = Color(0.690, 0.420, 0.878, 1)
+scale = Vector2(128, 10)
+mesh = SubResource("Quad")
+
+[node name="Traversable7" type="StaticBody2D" parent="Plateformes"]
+position = Vector2(896, -635)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plateformes/Traversable7"]
+shape = SubResource("Rect_128x10")
+one_way_collision = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plateformes/Traversable7"]
+modulate = Color(0.690, 0.420, 0.878, 1)
+scale = Vector2(128, 10)
+mesh = SubResource("Quad")
+
+[node name="Traversable8" type="StaticBody2D" parent="Plateformes"]
+position = Vector2(416, -635)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plateformes/Traversable8"]
+shape = SubResource("Rect_128x10")
+one_way_collision = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plateformes/Traversable8"]
+modulate = Color(0.690, 0.420, 0.878, 1)
+scale = Vector2(128, 10)
+mesh = SubResource("Quad")
+
+[node name="Traversable9" type="StaticBody2D" parent="Plateformes"]
+position = Vector2(608, -699)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plateformes/Traversable9"]
+shape = SubResource("Rect_128x10")
+one_way_collision = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plateformes/Traversable9"]
+modulate = Color(0.690, 0.420, 0.878, 1)
+scale = Vector2(128, 10)
+mesh = SubResource("Quad")
+
+[node name="Traversable10" type="StaticBody2D" parent="Plateformes"]
+position = Vector2(592, -763)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plateformes/Traversable10"]
+shape = SubResource("Rect_160x10")
+one_way_collision = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plateformes/Traversable10"]
+modulate = Color(0.690, 0.420, 0.878, 1)
+scale = Vector2(160, 10)
+mesh = SubResource("Quad")
+
+[node name="Portes" type="Node2D" parent="."]
+
+[node name="Spawns" type="Node2D" parent="."]
+visible = false
+
+[node name="Vers_Passage_nord" parent="Portes" instance=ExtResource("trans")]
+position = Vector2(-104, -48)
+target_scene = "res://levels/Marais/Passage_nord.tscn"
+target_spawn = &"from_v_pied"
+exit_direction = Vector2(-1, 0)
+visual_size = Vector2(48, 96)
+
+[node name="CollisionShape2D" parent="Portes/Vers_Passage_nord" index="0"]
+shape = SubResource("Rect_48x96")
+
+[node name="Depuis_Passage_nord" parent="Spawns" instance=ExtResource("spawn")]
+position = Vector2(48, -20)
+spawn_id = &"from_m_nord"
+
+[node name="Vers_Vitraux_fissures" parent="Portes" instance=ExtResource("trans")]
+position = Vector2(592, -968)
+target_scene = "res://levels/Cathedrale/Vitraux_fissures.tscn"
+target_spawn = &"from_v_pied"
+exit_direction = Vector2(0, -1)
+visual_size = Vector2(96, 48)
+
+[node name="CollisionShape2D" parent="Portes/Vers_Vitraux_fissures" index="0"]
+shape = SubResource("Rect_96x48")
+
+[node name="Depuis_Vitraux_fissures" parent="Spawns" instance=ExtResource("spawn")]
+position = Vector2(592, -788)
+spawn_id = &"from_v_vitraux"
+
+[node name="Vers_Nef_centrale" parent="Portes" instance=ExtResource("trans")]
+position = Vector2(1320, -240)
+target_scene = "res://levels/Cathedrale/Nef_centrale.tscn"
+target_spawn = &"from_v_pied"
+exit_direction = Vector2(1, 0)
+visual_size = Vector2(48, 96)
+
+[node name="CollisionShape2D" parent="Portes/Vers_Nef_centrale" index="0"]
+shape = SubResource("Rect_48x96")
+
+[node name="Depuis_Nef_centrale" parent="Spawns" instance=ExtResource("spawn")]
+position = Vector2(1168, -212)
+spawn_id = &"from_v_nef"
+
+[node name="Depart" parent="Spawns" instance=ExtResource("spawn")]
+position = Vector2(48, -20)
+is_default = true
+
+[node name="Objets" type="Node2D" parent="."]
+
+[node name="Ennemis" type="Node2D" parent="."]
+
+[node name="gamboo" parent="Ennemis" instance=ExtResource("gamboo")]
+position = Vector2(464, -34)
+
+[node name="gamboo2" parent="Ennemis" instance=ExtResource("gamboo")]
+position = Vector2(432, -482)
+
+[node name="Annotations" type="Node2D" parent="."]
+z_index = 20
+
+[node name="Label" type="Label" parent="Annotations"]
+offset_left = 408
+offset_top = -890
+offset_right = 808
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.690, 0.420, 0.878, 1)
+theme_override_font_sizes/font_size = 16
+text = "Cathédrale d'Améthyste - Pied du clocher"
+
+[node name="Label2" type="Label" parent="Annotations"]
+offset_left = 4
+offset_top = -122
+offset_right = 164
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 0.75)
+theme_override_font_sizes/font_size = 11
+text = "< Passage nord"
+
+[node name="Label3" type="Label" parent="Annotations"]
+offset_left = 502
+offset_top = -828
+offset_right = 682
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 0.75)
+theme_override_font_sizes/font_size = 11
+text = "^ Vitraux fissurés"
+
+[node name="Label4" type="Label" parent="Annotations"]
+offset_left = 1052
+offset_top = -314
+offset_right = 1212
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 0.75)
+theme_override_font_sizes/font_size = 11
+text = "Nef centrale >"
+
+[node name="player" parent="." instance=ExtResource("player")]
+position = Vector2(48, -20)
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause")]
+visible = false
+
+[node name="RoomBounds" type="StaticBody2D" parent="."]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomBounds"]
+position = Vector2(608, -448)
+shape = SubResource("Rect_1472x1088")
+
+[editable path="Portes/Vers_Passage_nord"]
+
+[editable path="Portes/Vers_Vitraux_fissures"]
+
+[editable path="Portes/Vers_Nef_centrale"]
