@@ -12,7 +12,7 @@ func _ready() -> void:
 
 
 func _on_play_pressed() -> void:
-	get_tree().change_scene_to_file("res://levels/test_level.tscn")
+	get_tree().change_scene_to_file("res://levels/Cristallerie/Atterrissage.tscn")
 
 
 func _on_options_pressed() -> void:

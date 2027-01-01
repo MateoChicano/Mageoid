@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://d2ly7jsiln137" path="res://Entities/player/handgun.gd" id="4_3we0j"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_kyxaw"]
 [ext_resource type="PackedScene" uid="uid://csa7vh4snrxoa" path="res://Interface/HeadsUpDisplay.tscn" id="4_nqdw5"]
-[ext_resource type="Texture2D" uid="uid://oxvqidgcrght" path="res://Entities/player/Mageoid_hand.png" id="4_y660y"]
+[ext_resource type="Texture2D" uid="uid://d1dqutmr036i0" path="res://Entities/player/mageoid_hand_remake.png" id="5_kyxaw"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_pcamhost"]
 [ext_resource type="Script" uid="uid://xiphucy2wvd8" path="res://Entities/player/player_camera.gd" id="6_playercam"]
 
@@ -504,9 +504,6 @@ animation = &"idle"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y660y"]
 animation = &"morph_hat"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kyxaw"]
-advance_mode = 2
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_twsei"]
 advance_mode = 2
 advance_expression = "is_crouched"
@@ -523,6 +520,9 @@ advance_expression = "is_morph"
 advance_mode = 2
 advance_expression = "not self.is_morph"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kyxaw"]
+advance_mode = 2
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_q735b"]
 states/crouch/node = SubResource("AnimationNodeAnimation_vso2a")
 states/crouch/position = Vector2(566, 39)
@@ -530,7 +530,7 @@ states/idle/node = SubResource("AnimationNodeAnimation_q735b")
 states/idle/position = Vector2(419, 107)
 states/morph_hat/node = SubResource("AnimationNodeAnimation_y660y")
 states/morph_hat/position = Vector2(561, 214)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_kyxaw"), "idle", "crouch", SubResource("AnimationNodeStateMachineTransition_twsei"), "crouch", "idle", SubResource("AnimationNodeStateMachineTransition_2xrie"), "crouch", "morph_hat", SubResource("AnimationNodeStateMachineTransition_3we0j"), "morph_hat", "crouch", SubResource("AnimationNodeStateMachineTransition_vso2a")]
+transitions = ["idle", "crouch", SubResource("AnimationNodeStateMachineTransition_twsei"), "crouch", "idle", SubResource("AnimationNodeStateMachineTransition_2xrie"), "crouch", "morph_hat", SubResource("AnimationNodeStateMachineTransition_3we0j"), "morph_hat", "crouch", SubResource("AnimationNodeStateMachineTransition_vso2a"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_kyxaw")]
 
 [sub_resource type="SphereMesh" id="SphereMesh_rt2cs"]
 
@@ -585,9 +585,9 @@ scale = Vector2(10, 10)
 mesh = SubResource("SphereMesh_rt2cs")
 
 [node name="Sprite2D" type="Sprite2D" parent="handgun" unique_id=1505269912]
-position = Vector2(22, 0)
-scale = Vector2(0.02777777, 0.02777777)
-texture = ExtResource("4_y660y")
+position = Vector2(22, 1.9999999)
+scale = Vector2(0.03320312, 0.03320312)
+texture = ExtResource("5_kyxaw")
 
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=1425869214]
 layer = 5

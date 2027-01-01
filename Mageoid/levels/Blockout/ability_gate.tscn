@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/Blockout/ability_gate.gd" id="1_gate"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate"]
+size = Vector2(32, 96)
+
+[sub_resource type="QuadMesh" id="QuadMesh_gate"]
+
+[node name="AbilityGate" type="StaticBody2D"]
+script = ExtResource("1_gate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_gate")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+scale = Vector2(32, 96)
+mesh = SubResource("QuadMesh_gate")

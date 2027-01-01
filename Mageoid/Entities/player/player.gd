@@ -3,6 +3,7 @@ class_name Player extends Entity
 @export var speed: int = 300
 @export var jumpforce: int = 700
 @export var coyote_time: float = 0.12
+@export var jump_buffer_time: float = 0.12
 @export var invincibility_time: float = 2.0
 
 @onready var handgun: Node2D = $handgun
@@ -26,6 +27,7 @@ var is_grappled: bool = false
 var is_invincible: bool = false
 var invincibility_timer: float = 0.0
 var coyote_timer: float = 0.0
+var jump_buffer_timer: float = 0.0
 
 ## Elan conserve en arrivant dans un niveau via une transition (metroidvania).
 var entry_velocity: Vector2 = Vector2.ZERO
@@ -63,6 +65,7 @@ func _on_ability_unlocked(ability: int) -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	_update_coyote_time(delta)
+	_update_jump_buffer(delta)
 	_update_invincibility(delta)
 	_update_entry_motion(delta)
 
@@ -105,6 +108,10 @@ func _update_coyote_time(delta: float) -> void:
 		coyote_timer = coyote_time
 	else:
 		coyote_timer = maxf(coyote_timer - delta, 0.0)
+
+
+func _update_jump_buffer(delta: float) -> void:
+	jump_buffer_timer = maxf(jump_buffer_timer - delta, 0.0)
 
 
 func _update_invincibility(delta: float) -> void:
@@ -211,28 +218,34 @@ func get_input() -> void:
 			is_crouched = true
 
 	
-	if (Input.is_action_just_pressed("jump")):
+	if Input.is_action_just_pressed("jump"):
 		is_crouched = false
-		var jump_force := get_jump_force()
-		if self.is_on_floor() or coyote_timer > 0.0:
-			self.velocity.y = - jump_force
-			coyote_timer = 0.0
-		elif self.is_on_wall() and has_ability(PlayerAbilities.Ability.WALL_JUMP):
-			walljump_timer.start()
-			can_move = false
-			coyote_timer = 0.0
-			self.velocity.y = - jump_force
-			if facing == Vector2.LEFT:
-				self.velocity.x += jump_force / 2.
-				facing = Vector2.RIGHT
-				body_sprite.flip_h = false
-			else:
-				self.velocity.x -= jump_force / 2.
-				facing = Vector2.LEFT
-				body_sprite.flip_h = true
+		# Memorise la pression : elle reste valable quelques frames (input buffer).
+		jump_buffer_timer = jump_buffer_time
 
-		if is_morph:
-			pass
+	var jump_force := get_jump_force()
+	# Saut au sol : accepte une pression faite juste avant l'atterrissage.
+	if jump_buffer_timer > 0.0 and (self.is_on_floor() or coyote_timer > 0.0):
+		jump_buffer_timer = 0.0
+		coyote_timer = 0.0
+		self.velocity.y = - jump_force
+		# Pression relachee avant l'atterrissage : on garde un petit saut.
+		if not Input.is_action_pressed("jump") and self.velocity.y < - jump_force / 3.:
+			self.velocity.y = - jump_force / 3.
+	elif Input.is_action_just_pressed("jump") and self.is_on_wall() and has_ability(PlayerAbilities.Ability.WALL_JUMP):
+		jump_buffer_timer = 0.0
+		walljump_timer.start()
+		can_move = false
+		coyote_timer = 0.0
+		self.velocity.y = - jump_force
+		if facing == Vector2.LEFT:
+			self.velocity.x += jump_force / 2.
+			facing = Vector2.RIGHT
+			body_sprite.flip_h = false
+		else:
+			self.velocity.x -= jump_force / 2.
+			facing = Vector2.LEFT
+			body_sprite.flip_h = true
 	
 	if (Input.is_action_just_released("jump")):
 		if self.velocity.y < -get_jump_force() / 3.:

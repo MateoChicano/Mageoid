@@ -1,0 +1,235 @@
+# Layout des salles (1 case = 32 px). Lu par tools/generate_rooms.py.
+#
+# @id largeur hauteur      interieur de la salle, hors murs
+# x : colonnes depuis le mur gauche ; e : hauteur au-dessus du sol
+#
+# D salle pos   porte (gauche/droite : pos = e ; haut/bas : pos = x)
+# B x w e       bloc plein pose au sol, sommet a la hauteur e
+# P x w e       plateforme pleine (1 case), dessus a la hauteur e
+# T x w e       plateforme traversable par dessous
+# Z x w e0 e1 d zigzag de T tous les 3, alternant x et x+d
+# C x w d       bloc suspendu au plafond, profondeur d
+# V x w e h     bloc plein libre, de e a e+h
+# F x w e h     decor de fond, sans collision
+# W x w e / L x w e   eau / lave (visuel seulement) jusqu'a la hauteur e
+# I x e  objet | S x e  sauvegarde | G x e  ennemi | X x e  boss
+# A x e  ancre de grappin | Q x e  depart | N x e texte  annotation
+
+# ---------------- Cristallerie d'Aurore : cristaux, grands vides clairs
+@c_land 44 14
+D c_save 0; D c_hall 34; Q 14 1; B 8 12 1; B 22 5 3; B 27 4 5; T 30 3 8; T 33 4 3; B 40 4 3
+C 5 2 5; C 7 2 3; C 18 3 6; C 21 1 4; F 11 6 1 5; N 11 6 Point d'atterrissage
+@c_save 22 9
+D c_land 0; D c_quartz 14; S 6 1; B 4 5 1; T 10 3 3; C 1 2 3; C 10 2 2
+@c_hall 40 16
+D c_quartz 0; D c_land 5; D c_flamme 33; P 15 10 4; P 11 4 2; P 25 4 2; I 19 4; C 18 4 5; C 19 2 7
+F 15 2 0 3; F 23 2 0 3; F 11 1 0 1; F 28 1 0 1; Z 30 4 4 10 5; C 8 2 4; N 17 8 Autel de l'eveil
+@c_quartz 56 14
+D c_bulles 0; D c_hall 0; D c_save 27; B 5 3 2; P 9 15 4; P 33 14 4; P 18 8 8; P 31 8 8; B 49 3 2
+C 12 2 5; C 14 1 7; C 28 2 3; C 42 3 6; G 14 0; G 40 4; T 27 3 6
+@c_bulles 30 22
+D c_quartz 0; D c_flamme 14; D c_liaison 5; I 4 0; Z 8 5 3 15 8; T 22 4 13; C 13 3 3; F 3 2 3 2; F 20 3 6 3; F 24 2 10 2; F 14 2 13 2
+@c_flamme 38 12
+D c_bulles 0; D c_arche 0; D c_hall 29; B 11 14 2; B 14 8 4; I 17 4; C 16 4 3; C 5 2 5; F 12 1 2 3; F 23 1 2 3; G 7 0
+@c_arche 50 14
+D c_flamme 0; D c_boss 23; B 8 5 4; P 13 6 7; P 31 6 7; B 37 5 4; C 24 2 4; F 13 2 0 6; F 35 2 0 6; T 43 5 7; G 17 0; G 32 0; N 21 8 Arche brisee
+@c_boss 46 14
+D c_arche 4; D c_sortie 0; X 30 0; T 9 4 3; T 3 4 5; T 9 4 8; T 18 5 4; T 32 5 4; C 16 2 3; C 24 4 5; C 38 2 3; F 24 4 0 6
+@c_sortie 32 10
+D c_boss 0; D c_four 0; B 8 4 1; B 12 8 2; B 20 4 1; F 12 1 2 5; F 19 1 2 5; C 11 10 2; G 25 0; N 13 5 Portail nord
+@c_four 52 9
+D c_sortie 0; D c_porte 0; B 6 5 1; B 14 5 2; L 19 6 1; B 25 5 2; L 30 6 1; B 36 5 2; C 8 3 3; C 19 6 2; C 38 6 3; G 44 0
+@c_porte 26 14
+D c_four 0; D c_sud 0; D f_entree 11; T 4 5 3; T 17 5 3; T 4 4 7; T 18 4 7; F 10 1 0 9; F 15 1 0 9; C 1 3 3; C 22 3 3
+@c_sud 60 10
+D c_porte 0; D f_sud 0; B 7 4 2; B 15 6 3; L 21 5 1; B 26 6 3; P 34 6 5; B 42 4 2; L 46 5 1; B 51 3 2; C 15 4 3; C 29 3 2; G 38 0
+@c_liaison 30 12
+D m_bord 0; D c_bulles 21; B 8 7 3; T 4 3 2; T 15 4 6; C 9 5 3; C 24 3 5; F 2 2 0 7; F 26 2 0 5
+
+# ---------------- Marais de Mousse : racines, vase, labyrinthe vertical
+@m_bord 54 12
+D c_liaison 0; D m_racines 0; W 8 34 1; B 13 5 2; P 21 4 3; B 28 5 2; P 35 4 4; T 24 5 6; C 10 2 6; C 19 2 5; C 33 3 5; C 44 4 6; G 24 0; G 46 0
+@m_racines 38 18
+D m_bord 0; D m_spores 27; I 4 0; V 8 9 1 5; T 18 4 3; T 24 4 6; T 18 4 9; T 23 4 12; P 2 8 9; T 12 4 7; C 6 2 5; C 14 2 7; C 34 2 9; G 30 0; N 9 7 Tunnel Morph Ball
+@m_spores 30 28
+D m_racines 13; D m_galerie 6; D m_seve 0; D m_lianes 22; P 0 9 6; T 6 4 3; T 12 5 8; P 18 8 11; T 9 5 13; P 0 7 16; T 9 5 18; T 16 4 21; C 4 3 6; F 13 2 9 6; F 24 2 12 6; G 21 11; G 4 16; G 24 0
+@m_galerie 42 11
+D m_spores 0; D m_champi 5; V 14 10 1 6; V 28 7 1 4; T 9 4 3; T 3 5 5; C 24 4 2; W 9 5 1; G 25 0; N 15 8 Tunnel Morph Ball
+@m_seve 36 12
+D m_spores 0; D m_puits 4; B 26 10 4; B 22 4 2; P 10 8 4; T 6 3 2; I 13 4; F 13 2 0 3; C 12 4 4; C 21 2 5; W 9 12 1; G 17 0
+@m_puits 22 26
+D m_seve 0; D m_save 9; Z 2 5 3 18 9; T 8 5 20; C 1 2 6; C 20 2 7; W 4 14 1; F 6 1 0 20; F 15 1 0 20
+@m_save 22 9
+D m_puits 14; D m_hall 0; S 7 1; B 5 5 1; C 3 2 3; C 18 3 4
+@m_hall 50 17
+D m_save 0; D m_lianes 0; D m_serre 24; B 8 6 2; P 16 6 4; P 30 6 4; T 23 5 7; P 9 9 8; P 33 9 8; T 19 4 10; T 29 4 10; C 4 2 8; C 15 2 5; C 36 2 5; C 45 2 9; G 26 0; G 12 8
+@m_lianes 26 32
+D m_spores 4; D m_hall 0; D m_hautes 12; T 9 5 3; T 17 5 6; T 10 4 9; T 2 5 12; T 10 5 15; T 18 5 18; T 11 4 21; T 3 5 24; T 7 4 27; C 20 2 9; F 6 1 1 28; F 15 1 1 28; F 22 1 1 20; N 8 29 High Jump
+@m_hautes 46 18
+D m_carrefour 0; D m_lianes 10; D m_serre 6; B 36 10 6; B 31 5 3; P 18 7 4; T 26 4 7; P 14 8 8; T 24 4 11; I 16 8; F 21 2 0 14; F 40 2 6 8; C 2 4 6; C 30 3 4; G 24 0
+@m_serre 42 17
+D m_hautes 0; D m_hall 30; D m_nord 18; I 36 5; P 34 6 5; T 29 4 3; P 6 7 3; T 13 4 6; T 23 4 7; T 27 4 10; T 13 4 10; F 5 1 0 14; F 20 1 0 12; F 38 1 0 14; C 8 2 5; C 34 6 3; G 12 0
+@m_champi 42 16
+D m_galerie 5; D m_carrefour 32; X 22 0; T 11 5 3; T 26 5 3; T 32 5 6; T 26 4 9; T 4 4 5; C 12 5 4; C 20 3 3; F 12 2 0 3; F 28 2 0 3
+@m_carrefour 28 12
+D m_champi 18; D m_hautes 0; B 0 6 4; T 7 4 3; P 11 5 6; T 21 4 3; C 6 2 4; C 22 3 5; G 13 0
+@m_nord 32 13
+D m_serre 6; D v_pied 6; B 26 6 6; B 21 5 3; T 13 5 3; T 17 4 5; C 4 2 6; C 10 3 5; C 23 2 3; F 27 1 6 6
+
+# ---------------- Fournaise de Rouille : tuyaux, lave, longues lignes droites
+@f_entree 26 19
+D c_porte 4; D f_vestiaire 17; T 9 5 3; P 17 6 6; T 9 4 9; P 1 6 10; T 9 4 13; C 2 3 4; F 12 2 0 17; L 12 9 1; G 20 6
+@f_vestiaire 34 12
+D f_entree 5; D f_incandescent 0; I 16 3; B 13 8 3; T 10 3 2; F 14 1 3 4; F 19 1 3 4; C 13 8 2; C 26 3 4; F 9 2 0 4; F 23 2 0 4; N 14 7 Vestiaire
+@f_incandescent 62 11
+D f_vestiaire 0; D f_forge 0; L 6 50 1; B 7 4 2; P 14 5 4; B 22 3 3; P 28 5 5; B 36 4 3; P 43 5 4; B 51 4 2; C 11 3 4; C 24 3 3; C 40 2 4; G 25 0; G 41 0
+@f_forge 46 16
+D f_incandescent 0; D f_piste 0; I 22 6; B 17 12 2; B 20 6 6; T 14 4 4; T 28 4 4; P 6 6 7; P 34 6 7; T 14 4 9; T 28 4 9; C 21 4 5; L 7 8 1; L 32 8 1; F 21 4 6 5; N 20 9 Forge de rouge
+@f_piste 88 11
+D f_forge 0; D f_est 0; D f_scories 76; T 71 4 3; T 77 5 5; C 12 4 5; C 28 4 5; C 44 4 5; C 60 4 5; F 8 58 0 1; N 30 4 Piste d'elan Speed Booster; G 40 0; G 58 0
+@f_scories 42 18
+D f_piste 32; D f_decharges 0; I 19 11; Z 26 4 3 9 -6; P 14 11 11; T 8 4 8; T 13 4 5; F 15 2 0 10; F 22 2 0 10; C 6 3 4; C 28 4 5; L 7 10 1; G 28 0
+@f_decharges 38 14
+D f_scories 0; D f_four 0; I 18 4; P 14 10 4; B 9 3 2; B 26 3 2; F 14 1 0 3; F 23 1 0 3; C 10 3 5; C 25 3 5; T 6 3 5; T 29 3 5; C 17 4 3
+@f_four 48 16
+D f_decharges 0; D f_save 0; X 20 0; T 8 5 4; T 35 5 4; P 18 12 7; T 12 4 7; T 32 4 7; C 20 8 4; F 20 8 0 6; C 3 2 5; C 43 2 5
+@f_save 22 9
+D f_four 0; D f_montee 6; S 15 1; B 13 5 1; T 10 3 3; C 1 3 3; C 18 3 3
+@f_montee 24 30
+D f_save 4; D f_cheminee 22; T 10 4 3; T 17 5 6; T 10 4 9; P 2 6 12; T 10 4 15; T 17 4 18; T 11 4 20; C 2 4 7; F 9 1 0 28; F 15 1 0 28; G 4 12
+@f_cheminee 26 34
+D f_montee 0; D f_haut 20; D f_reserve 17; Z 7 5 3 27 8; T 4 4 19; F 12 2 0 32; C 3 3 6; C 22 2 9
+@f_reserve 28 11
+D f_cheminee 5; I 22 4; B 20 6 4; B 16 4 2; C 12 3 5; F 21 1 4 3; F 25 1 4 3; G 12 0
+@f_haut 42 16
+D v_couloir 0; D f_cheminee 8; B 32 10 8; B 27 5 5; T 22 4 3; P 9 10 4; P 14 6 8; C 5 3 6; C 25 3 5; L 10 11 1; F 34 3 8 6; G 24 0
+@f_est 34 12
+D f_piste 4; D f_seuil 25; B 0 8 4; T 9 4 2; P 14 6 4; C 12 2 5; C 22 2 6; F 4 1 4 6; F 16 2 0 3; G 18 0
+@f_seuil 32 17
+D f_est 6; D a_rivage 0; W 14 18 2; B 14 5 3; T 8 4 3; T 2 4 6; T 8 4 9; T 3 4 11; P 22 6 5; C 18 4 6; C 27 3 8; F 24 2 0 4; N 16 9 La chaleur retombe
+@f_sud 58 12
+D c_sud 0; D f_soupape 0; L 8 42 1; B 9 6 2; P 19 7 4; B 30 7 3; P 41 6 4; T 24 5 7; T 36 5 7; C 12 3 5; C 33 2 4; C 48 3 5; G 21 4; G 26 0
+@f_soupape 30 16
+D f_sud 0; D a_faille 0; B 11 8 3; P 3 6 5; P 21 6 5; T 12 6 8; F 13 4 3 9; C 13 4 3; C 6 2 5; C 22 2 5; N 12 9 Soupape
+
+# ---------------- Abysses de Givre : cavernes noyees
+@a_rivage 58 20
+D f_seuil 11; D a_faille 0; D a_ecueils 4; W 0 58 8; P 0 7 11; T 9 5 8; T 16 5 5; T 10 4 3; P 24 7 4; P 36 7 6; B 48 10 4; T 44 4 2; C 20 3 7; C 33 4 9; C 50 3 6; G 26 0; F 40 2 0 5
+@a_ecueils 46 19
+D a_rivage 0; D a_save 21; D a_canyon 36; W 0 46 12; I 6 9; P 3 7 9; T 11 4 6; T 5 4 3; P 17 9 4; T 28 4 5; T 34 4 8; T 28 4 11; T 34 5 13; C 14 3 7; C 24 2 9; G 30 0; F 19 1 5 3; F 23 1 5 2
+@a_save 22 10
+D a_ecueils 13; S 5 1; B 3 5 1; T 9 4 3; W 0 22 9; C 2 3 3; C 18 2 5
+@a_canyon 34 32
+D a_ecueils 4; D a_glace 14; D a_sirene 16; W 0 34 28; T 10 4 3; P 0 9 6; T 10 4 9; P 24 10 14; T 16 5 12; P 0 8 16; T 9 4 14; T 10 4 19; P 20 9 22; T 13 4 25; T 15 4 21; C 4 3 7; C 27 4 6; G 3 6; G 24 22
+@a_glace 42 17
+D a_canyon 0; D a_engloutie 32; I 18 7; P 14 10 7; T 9 4 4; T 25 4 4; T 26 4 9; T 31 4 11; T 36 4 7; C 11 2 5; C 18 2 4; C 23 2 6; B 36 6 2; F 14 2 0 6; F 22 2 0 6; G 28 0; G 16 0
+@a_engloutie 50 21
+D a_glace 6; D a_est 0; W 0 50 14; I 24 9; P 19 12 9; T 13 4 3; T 14 4 6; T 32 4 6; T 34 4 3; F 11 2 0 18; F 20 2 0 8; F 28 2 0 8; F 38 2 0 18; C 10 4 3; C 37 4 3; C 23 4 6; P 40 7 9; T 32 5 12; G 22 0
+@a_est 42 14
+D a_engloutie 0; D a_tresor 30; W 0 42 6; B 8 6 2; P 16 5 5; B 24 4 3; T 35 5 4; C 12 3 5; C 21 3 4; C 34 3 6; G 17 0; G 37 0
+@a_tresor 32 15
+D a_est 22; W 0 32 9; I 5 3; B 2 7 3; T 11 4 3; P 14 5 6; T 21 4 9; T 26 4 6; C 4 3 6; C 12 2 5; F 3 1 3 4; F 7 1 3 4; N 3 9 Tresor des marees
+@a_sirene 52 19
+D a_canyon 40; D a_remontee 0; W 0 52 13; X 24 0; T 10 5 4; T 36 5 4; P 20 12 7; T 14 5 7; T 33 5 7; C 6 3 7; C 23 6 4; C 45 3 8; F 24 4 8 5
+@a_remontee 24 28
+D a_sirene 0; D a_monte 5; W 0 24 16; Z 3 5 3 21 8; T 9 4 22; C 17 4 6; C 0 3 5; G 12 0
+@a_monte 36 19
+D a_remontee 6; D a_pont 9; W 0 36 7; T 12 4 3; P 18 6 5; T 13 4 8; T 24 4 8; B 30 6 9; A 25 15; C 15 3 5; C 5 2 8; G 22 0
+@a_pont 58 17
+D a_monte 9; D a_coffre 0; D n_acces 9; W 0 58 5; P 0 9 9; P 49 9 9; P 12 6 8; P 21 6 7; P 31 6 7; P 40 6 8; T 44 5 5; T 50 4 3; T 9 4 3; T 13 4 5; A 19 13; A 29 13; A 39 13; F 14 2 0 7; F 23 2 0 6; F 33 2 0 6; F 42 2 0 7; G 28 0
+@a_coffre 30 13
+D a_pont 0; D n_acces 21; W 0 30 4; I 6 5; P 3 8 5; T 12 4 3; T 18 5 6; T 14 4 7; C 8 3 4; C 25 3 6; F 5 1 0 4; F 9 1 0 4; G 14 0
+@a_faille 46 15
+D f_soupape 0; D a_rivage 5; W 8 38 9; B 8 5 2; P 17 5 4; P 26 6 6; T 34 4 4; B 40 6 5; C 14 3 7; C 23 2 6; C 35 3 6; G 24 0; F 28 2 0 5
+
+# ---------------- Cathedrale d'Amethyste : hauteur, symetrie, colonnes
+@v_pied 38 28
+D m_nord 0; D v_nef 6; D v_vitraux 17; P 30 8 6; T 24 4 3; T 18 4 5; T 19 4 8; T 24 4 11; P 11 8 14; T 6 4 11; T 20 4 17; T 26 4 20; T 11 4 20; T 17 4 22; F 10 1 0 26; F 28 1 0 26; F 17 4 14 8; C 2 4 6; C 32 4 6; G 14 0; G 13 14
+@v_vitraux 42 17
+D v_pied 6; D v_spectral 0; I 20 6; P 16 10 6; T 12 4 3; T 26 4 3; F 6 3 4 9; F 13 3 7 7; F 26 3 7 7; F 33 3 4 9; P 8 6 8; P 28 6 8; T 19 4 10; C 18 6 3; G 16 0; N 18 9 Vitraux fissures
+@v_spectral 38 15
+D v_vitraux 0; D v_cloitre 28; V 10 2 0 3; V 19 2 0 4; T 5 4 4; P 13 5 6; T 23 4 3; T 27 4 6; T 23 4 9; F 7 1 0 13; F 16 1 0 13; F 34 1 0 13; C 11 1 5; C 20 1 6; G 14 0
+@v_cloitre 46 21
+D v_spectral 6; D v_echos 9; D v_fleche 36; I 22 4; P 18 10 4; T 12 4 3; P 0 10 9; T 12 4 7; T 29 4 6; T 34 4 9; T 28 4 12; T 34 4 15; A 17 13; A 26 16; F 12 1 0 18; F 20 1 5 13; F 26 1 5 13; F 33 1 0 18; C 21 4 5; G 30 0
+@v_echos 36 19
+D v_cloitre 0; D v_save 12; I 5 6; P 2 8 6; T 10 4 3; P 14 8 6; T 22 4 9; P 26 10 12; T 10 4 9; P 12 6 12; A 21 16; F 6 4 7 6; F 16 4 7 4; F 28 4 13 4; C 9 2 4; C 20 2 3; G 18 0
+@v_save 22 9
+D v_echos 0; D v_fleche 12; S 6 1; B 4 5 1; F 3 1 0 8; F 10 1 0 8; F 18 1 0 8; C 17 3 3
+@v_fleche 28 42
+D v_save 12; D v_cloitre 4; D v_biblio 24; I 21 30; T 10 4 3; T 18 5 6; T 11 4 9; T 3 5 12; T 11 4 15; T 19 5 18; T 12 4 21; P 0 8 24; T 10 4 27; P 18 8 30; T 11 4 33; T 4 4 36; A 14 13; A 14 25; F 8 1 0 40; F 19 1 0 40; C 2 3 4; C 23 3 5
+@v_biblio 46 19
+D v_fleche 0; I 5 11; P 2 8 11; P 14 9 4; P 28 9 4; T 24 4 7; P 12 9 8; P 28 10 9; T 10 3 10; F 14 9 5 3; F 28 9 5 4; F 12 9 9 4; F 3 6 12 5; F 28 10 10 5; C 24 3 6; G 20 0; G 31 4; N 3 14 Bibliotheque interdite
+@v_nef 68 26
+D v_pied 0; D v_basse 0; D v_autel 32; T 26 4 3; T 38 4 3; P 30 8 6; T 24 4 9; T 40 4 9; P 14 8 12; P 46 8 12; T 25 4 14; T 39 4 14; T 31 6 17; T 27 4 20; T 37 4 20; F 10 2 0 24; F 22 2 0 24; F 44 2 0 24; F 56 2 0 24; C 28 2 2; A 20 18; A 48 18; G 16 0; G 50 0; G 48 12
+@v_autel 46 19
+D v_nef 6; D v_sanctum 34; X 24 0; T 11 5 4; T 30 5 4; T 36 5 7; T 30 4 10; T 35 4 13; P 18 10 7; T 12 5 8; F 14 2 0 17; F 22 2 8 8; F 30 2 0 17; C 21 4 4
+@v_sanctum 32 14
+D v_autel 7; D v_porte 0; B 14 10 2; B 17 4 4; F 14 1 2 8; F 23 1 2 8; C 18 2 5; C 3 3 4; C 27 3 4; N 16 7 Sanctum
+@v_porte 46 17
+D v_sanctum 0; D v_escalier 2; B 34 12 2; B 30 4 1; P 10 6 4; P 20 6 6; F 9 1 0 15; F 17 1 0 15; F 25 1 0 15; F 33 1 0 15; F 36 6 2 12; N 35 11 Porte doree; N 35 9 5 tirs + Super Missiles; C 21 4 3; C 5 3 4
+@v_escalier 32 28
+D v_porte 0; D v_haut 22; B 7 4 2; B 11 4 4; B 15 4 6; B 19 4 8; B 23 9 10; T 17 4 13; T 10 4 16; T 3 5 19; T 11 4 21; T 17 4 22; F 5 1 0 26; F 26 1 10 16; C 1 3 5; G 27 10
+@v_haut 50 19
+D v_escalier 8; D o_avant 4; B 42 8 4; B 38 4 2; P 17 7 4; P 28 6 6; T 23 4 8; P 14 8 11; T 11 3 7; F 6 1 0 17; F 14 1 0 17; F 34 1 0 17; F 44 1 4 13; C 24 5 4; A 26 14; G 22 0
+@v_basse 42 12
+D v_nef 0; D v_jonction 30; P 9 6 3; P 19 6 5; T 27 3 3; F 6 1 0 11; F 16 1 0 11; F 26 1 0 11; F 36 1 0 11; C 10 3 5; C 21 2 3; C 37 3 5; G 14 0; G 37 0
+@v_jonction 30 15
+D v_basse 6; D v_pont 0; T 11 4 3; T 4 4 6; T 11 4 8; P 18 7 4; C 16 3 6; C 24 4 7; F 20 2 0 3; G 20 0
+@v_pont 62 17
+D v_jonction 5; D v_couloir 5; B 0 8 5; B 54 8 5; P 11 7 5; P 21 6 6; P 31 6 6; P 40 7 5; T 9 3 2; T 50 3 2; W 8 46 1; C 14 3 6; C 28 3 7; C 44 3 6; F 13 2 0 4; F 23 2 0 5; F 33 2 0 5; F 43 2 0 4; N 24 9 Pont de givre
+@v_couloir 46 10
+D v_pont 0; D f_haut 0; B 8 5 2; C 10 4 3; B 18 4 1; C 20 6 4; B 28 6 2; L 35 4 1; F 5 1 0 9; F 25 1 0 9; F 40 1 0 9; G 14 0
+
+# ---------------- Necropole Mecanique : blocs, passerelles, machines
+@n_acces 34 14
+D a_coffre 9; D a_pont 0; D n_escalier 4; B 26 8 4; B 22 4 2; P 13 6 5; T 6 4 4; C 4 4 5; C 20 3 6; F 28 3 4 7; F 14 3 0 4; G 16 0
+@n_escalier 30 30
+D n_acces 0; D n_darse 7; B 8 5 3; B 13 5 6; B 18 5 9; B 23 7 12; T 17 4 15; T 10 4 17; P 1 7 20; T 10 4 22; T 13 3 24; F 25 3 12 14; F 3 2 0 19; C 19 6 7; G 26 12; G 3 20
+@n_darse 54 19
+D n_escalier 6; D n_tour 9; D n_obs 26; P 13 8 4; T 22 4 7; P 28 8 5; T 38 4 7; B 44 10 9; B 41 3 4; T 21 5 11; T 26 5 13; A 40 14; F 14 6 0 3; F 29 6 0 4; C 10 5 6; C 34 4 5; C 47 4 4; G 24 0; N 14 7 Darse
+@n_tour 26 32
+D n_darse 0; D n_gardiens 17; I 3 21; Z 6 4 3 18 7; P 0 8 21; T 12 4 23; T 18 4 25; T 13 4 27; F 11 2 0 30; C 2 4 5; C 23 2 8; A 11 26; V 21 5 9 2; G 3 21
+@n_gardiens 48 17
+D n_tour 6; D n_save 38; X 26 0; T 12 5 4; T 32 5 4; T 38 5 7; T 32 5 10; P 19 9 7; F 20 7 0 6; F 9 2 0 15; F 42 2 0 15; C 15 3 5; C 26 4 4
+@n_save 24 9
+D n_gardiens 14; D n_labo 0; S 6 1; B 4 5 1; F 4 1 1 5; F 8 1 1 5; C 11 2 3; C 19 4 3
+@n_labo 46 17
+D n_save 0; I 41 9; P 37 8 9; P 10 10 4; P 25 8 4; T 33 4 6; T 20 5 7; P 12 7 9; F 12 3 5 3; F 16 3 5 3; F 27 4 5 4; F 39 5 0 8; C 24 4 4; C 6 3 7; G 20 0; N 26 10 Fusion de sorts
+@n_obs 38 24
+D n_darse 6; D n_passerelle 9; I 26 14; P 0 8 9; T 13 4 3; T 20 5 6; T 11 4 8; T 13 4 6; P 19 14 14; T 13 4 12; T 26 4 10; F 21 10 15 6; F 24 2 0 13; C 3 4 6; C 34 3 9; G 22 0; N 22 18 Observatoire
+@n_passerelle 66 17
+D n_obs 5; D n_couloir 12; B 58 8 5; T 54 3 2; P 46 7 6; P 34 7 6; P 22 7 6; T 17 4 9; T 11 4 6; T 18 3 3; T 12 4 11; A 32 12; A 44 12; F 24 2 0 5; F 36 2 0 5; F 48 2 0 5; C 28 3 5; C 53 4 5; G 40 0; G 24 6
+@n_couloir 26 22
+D n_passerelle 5; D n_pont 17; T 10 4 3; P 16 7 6; T 10 4 9; P 1 7 12; T 10 4 15; T 16 3 17; F 4 2 0 20; F 13 1 0 20; F 21 2 0 20; C 2 3 5; G 18 6
+@n_pont 54 13
+D n_couloir 42; D o_pont 0; B 32 5 2; P 22 7 4; B 14 5 2; T 38 3 4; C 8 4 4; C 24 3 4; C 47 4 6; F 10 1 0 12; F 30 1 0 12; F 50 1 0 12; G 26 0; G 11 0
+
+# ---------------- Noyau Solaire : or, symetrie, monumental
+@o_avant 42 13
+D v_haut 0; D o_save 0; B 10 4 2; B 14 14 4; B 28 4 2; F 14 2 4 7; F 26 2 4 7; C 15 12 2; C 5 2 5; C 35 2 5; N 17 7 Avant-portique
+@o_save 24 10
+D o_avant 0; D o_portique 15; S 6 1; B 4 5 1; T 11 3 3; F 4 1 1 7; F 8 1 1 7; C 20 3 4
+@o_portique 46 19
+D o_save 6; D o_cercle 0; B 15 16 2; B 18 10 4; P 20 6 8; T 14 4 6; T 28 4 6; F 12 2 0 17; F 18 2 4 13; F 26 2 4 13; F 32 2 0 17; C 20 6 4; G 36 0; N 20 10 Portique solaire
+@o_cercle 50 21
+D o_portique 0; D o_garde 0; D o_escalier 23; B 15 20 2; B 18 14 4; T 13 4 6; T 33 4 6; T 18 4 9; T 28 4 9; T 12 4 12; T 34 4 12; T 18 4 14; T 28 4 14; F 20 10 4 1; F 22 6 6 6; F 9 2 0 19; F 39 2 0 19; N 21 7 Forge des sorts
+@o_garde 54 17
+D o_cercle 0; D o_coeur 0; X 30 0; T 10 5 4; T 39 5 4; P 21 12 8; T 15 5 7; T 34 5 7; F 6 2 0 15; F 20 2 0 7; F 32 2 0 7; F 46 2 0 15; C 24 6 3
+@o_coeur 62 23
+D o_garde 0; D o_est 0; X 34 0; T 9 5 3; T 48 5 3; P 15 8 6; P 39 8 6; T 25 4 9; T 33 4 9; P 26 10 13; T 19 4 11; T 39 4 11; F 25 12 1 7; F 28 6 14 6; F 6 2 0 21; F 54 2 0 21; C 28 6 3; N 28 16 Coeur illuminate
+@o_est 38 12
+D o_coeur 0; D o_jonction 3; B 30 8 3; B 26 4 1; P 10 6 3; P 18 6 5; F 8 1 0 11; F 24 1 0 11; C 13 3 4; C 31 3 3; G 14 0
+@o_jonction 30 17
+D o_est 0; D o_pont 8; B 22 8 8; B 18 4 5; B 14 4 2; T 7 4 5; P 1 6 8; F 3 2 9 5; F 26 2 8 7; C 10 3 5; G 9 0
+@o_pont 74 13
+D o_jonction 4; D n_pont 4; B 0 10 4; B 64 10 4; P 14 8 4; P 26 8 5; P 40 8 5; P 52 8 4; T 11 3 2; T 60 3 2; F 17 2 0 3; F 29 2 0 4; F 43 2 0 4; F 55 2 0 3; C 23 3 4; C 36 3 5; C 49 3 4; G 28 5; G 36 0
+@o_escalier 30 28
+D o_cercle 5; D x_faille 13; B 23 7 3; T 17 5 5; T 9 5 7; P 1 6 10; T 9 4 13; T 16 4 16; P 22 7 19; T 17 4 21; T 11 5 22; F 7 1 0 26; F 22 1 3 23; C 3 3 6; C 25 3 5; G 3 10; N 11 24 Rayons X
+
+# ---------------- Nexus d'Outre-Monde : iles flottantes, miroirs
+@x_faille 42 26
+D o_escalier 19; D x_miroir 19; D x_archives 10; P 34 8 10; T 13 4 3; T 26 4 3; P 6 6 6; P 29 5 7; T 13 4 9; T 22 4 11; P 5 6 12; T 13 4 15; P 25 6 14; T 22 4 18; T 14 4 19; F 20 2 0 24; C 8 2 6; C 32 2 6
+@x_miroir 46 21
+D x_faille 21; I 22 14; T 15 4 3; T 27 4 3; P 8 6 6; P 32 6 6; T 14 4 9; T 28 4 9; P 6 6 12; P 34 6 12; T 14 4 13; T 28 4 13; P 19 8 14; F 22 2 0 19; C 7 4 5; C 35 4 5; N 19 17 Salle miroir
+@x_archives 50 17
+D x_faille 0; I 44 8; P 41 7 8; P 8 8 4; P 20 8 6; P 31 7 4; T 38 3 6; P 13 8 9; T 28 4 9; F 8 8 5 3; F 20 8 7 5; F 31 7 5 4; F 41 7 9 5; C 26 3 4; C 5 2 6; G 18 0; G 34 0; N 41 14 Archives interdites
